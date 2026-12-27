@@ -39,7 +39,7 @@ export async function inloggen(mail, wachtwoord) {
   }
   // Logt iemand anders in, dan mag de voortgang van de vorige gebruiker niet meegaan.
   const vorige = lees('gebruiker');
-  if (vorige && vorige !== sessie.id) { await opslag.wis(); bewaar('bezig', null); }
+  if (vorige && vorige !== sessie.id) { await opslag.wis(); bewaar('bezig', null); bewaar('proef', null); }
   if (vorige !== sessie.id) bewaar('gezien', null);
   bewaar('gebruiker', sessie.id);
 }

@@ -280,7 +280,7 @@ B 4
 V Een voorwerp voert een eenparige cirkelbeweging uit. Welke uitspraak klopt?
 = de grootte van de snelheid is constant en de versnelling wijst naar het middelpunt
 x de snelheid is constant, dus de versnelling is nul | De richting van de snelheid verandert voortdurend. Ook dat is een versnelling.
-x de versnelling wijst naar buiten | Dan zou de baan naar buiten afbuigen in plaats van naar het middelpunt.
+x de grootte van de snelheid is constant en de versnelling wijst naar buiten | Dan zou de baan naar buiten afbuigen in plaats van naar het middelpunt.
 x de versnelling wijst in de richting van de beweging | Dan zou de grootte van de snelheid toenemen.
 U De versnelling staat loodrecht op de snelheid. Daardoor verandert alleen de richting.
 B 4

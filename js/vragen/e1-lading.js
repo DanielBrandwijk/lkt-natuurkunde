@@ -63,7 +63,7 @@ B 0
 
 #e08 4.1.3 i
 V Je houdt een negatief geladen staaf dicht bij een neutrale, geïsoleerde metalen bol, zonder contact. Wat gebeurt er?
-= de kant bij de staaf wordt positief, de verre kant negatief, en de bol wordt aangetrokken
+= de kant bij de staaf wordt positief en de bol wordt aangetrokken
 x de bol wordt als geheel positief en wordt aangetrokken | Zonder contact blijft de totale lading van de bol nul.
 x de kant bij de staaf wordt negatief en de bol wordt afgestoten | De elektronen in de bol gaan juist van de staaf af.
 x er gebeurt niets, want de bol is neutraal | De vrije elektronen in de bol verschuiven wel.
@@ -105,26 +105,26 @@ B 0
 
 #e13 4.1.4 i
 V Je wrijft een uiteinde van een plastic staaf en een uiteinde van een metalen staaf. De metalen staaf heeft een isolerend handvat. Beide staven krijgen lading. Waar zit de lading daarna?
-= op het plastic blijft de lading op de gewreven plek, op het metaal verspreidt hij zich
+= op het plastic blijft hij op de gewreven plek, op het metaal verspreidt hij zich
 x op beide staven verspreidt de lading zich over het hele oppervlak | In plastic kunnen de ladingen bijna niet bewegen.
-x op beide staven blijft de lading op de gewreven plek | In metaal bewegen elektronen vrij en stoten ze elkaar af.
+x op beide staven blijft de lading op de gewreven plek zitten, ook op het metaal | In metaal bewegen elektronen vrij en stoten ze elkaar af.
 U Dit is het verschil tussen isolator en geleider. Een metalen staaf in je blote hand raakt zijn lading bovendien kwijt via je lichaam.
 B 0
 
 #e14 4.1.4 i
 V Een geladen kam trekt neutrale papiersnippers aan. Papier is een isolator. Hoe kan dat?
-= in elk molecuul verschuift de lading een beetje, zodat de tegengestelde lading iets dichter bij de kam zit
-x vrije elektronen stromen naar één kant van het papier | Dat gebeurt in een geleider. In papier zijn de elektronen gebonden.
+= in elk molecuul verschuift de lading een beetje door het veld van de kam
+x vrije elektronen stromen door het papier naar één kant van de snipper | Dat gebeurt in een geleider. In papier zijn de elektronen gebonden.
 x papier is altijd een beetje geladen | De snippers zijn neutraal. Ook neutrale voorwerpen worden aangetrokken.
 U Dit heet polarisatie. De aantrekking van de dichtstbijzijnde lading wint het net van de afstoting van de verste.
 B 0
 
 #e15 4.1.4 i p3
 V Waarom is het bij onweer in een metalen auto veilig?
-= de lading blijft aan de buitenkant van het metaal, zodat binnen vrijwel geen veld is
-x de rubberbanden isoleren de auto van de aarde | De bliksem heeft al honderden meters lucht overbrugd. Een paar centimeter rubber houdt hem niet tegen.
-x metaal trekt geen bliksem aan | Een auto kan wel getroffen worden. De stroom gaat dan via de buitenkant naar de grond.
-U De auto werkt als kooi van Faraday. Daarom is ook een metalen kooi met gaten geschikt.
+= de lading blijft buiten op het metaal en binnen is vrijwel geen veld
+x de rubberbanden isoleren de auto van de aarde, zodat er geen stroom loopt | De bliksem heeft al honderden meters lucht overbrugd. Een paar centimeter rubber houdt hem niet tegen.
+x metaal trekt geen bliksem aan | Dat verklaart de veiligheid niet: een auto kan wel getroffen worden. De stroom gaat dan via de buitenkant naar de grond.
+U De auto werkt als kooi van Faraday. Ook een kooi met kleine openingen, zoals ramen, schermt goed af.
 B 0
 
 #e16 4.1.5 r
@@ -184,7 +184,7 @@ B 13
 V Twee veldlijnen in een tekening kruisen elkaar. Waarom kan dat niet kloppen?
 = in het kruispunt zou het veld twee richtingen tegelijk hebben
 x veldlijnen stoten elkaar af | Veldlijnen zijn een tekenhulp, geen voorwerpen met krachten op elkaar.
-x in het kruispunt zou het veld nul zijn | Waar het veld nul is, loopt juist geen veldlijn.
+x in het kruispunt heffen de velden elkaar op en is het veld nul | Waar het veld nul is, loopt juist geen veldlijn.
 U De raaklijn aan een veldlijn geeft de richting van de kracht op een positieve lading. Die richting is overal eenduidig.
 B 13
 
@@ -206,7 +206,7 @@ B 13
 
 #e25 4.2.1 i p1
 V Een dunne bolschil met straal R is gelijkmatig geladen. Hoe verloopt het elektrische veld?
-= binnen de schil is het nul, buiten de schil is het als van een puntlading in het middelpunt
+= binnen de schil nul, buiten als van een puntlading in het middelpunt
 x binnen de schil is het constant en niet nul, buiten neemt het af | Binnen heffen de bijdragen van alle delen van de schil elkaar precies op.
 x binnen neemt het toe tot aan de schil, buiten neemt het af | Dit geldt voor een massieve isolerende bol met lading in het hele volume.
 x binnen en buiten is het als van een puntlading in het middelpunt | Dan zou het veld in het midden oneindig groot worden.
@@ -223,7 +223,7 @@ B 13
 
 #e27 4.2.2 i
 V Een elektrische dipool staat schuin in een homogeen elektrisch veld. Wat doet het veld met de dipool?
-= het geeft een krachtmoment dat de dipool in de veldrichting draait, zonder resulterende kracht
+= het draait de dipool in de veldrichting, zonder resulterende kracht
 x het geeft een resulterende kracht in de veldrichting, zonder draaiing | De krachten op beide ladingen zijn even groot en tegengesteld.
 x het doet niets, want de dipool is als geheel neutraal | De krachten grijpen op verschillende plaatsen aan en draaien de dipool wel.
 U In een niet-homogeen veld is er wel een resulterende kracht. Zo wordt een neutrale snipper aangetrokken.
@@ -309,7 +309,7 @@ B 13
 
 #e37 4.3.2 k
 V Wat betekent het dat een condensator een capaciteit van 1 F heeft?
-= bij een spanning van 1 V is er 1 C lading op de platen
+= bij 1 V zit er 1 C lading op de platen
 x hij kan maximaal 1 C lading opslaan | De maximale lading hangt af van de spanning die de condensator aankan.
 x hij levert 1 A bij 1 V | Dat past bij een geleidbaarheid van 1 S.
 x hij slaat 1 J op bij 1 V | De energie is dan $\frac{1}{2}CV^2=0,5$ J.
@@ -369,7 +369,7 @@ B 14
 
 #e44 4.3.4 i
 V Waarom is de energie van een condensator $\frac{1}{2}qV$ en niet $qV$?
-= tijdens het laden groeit de spanning vanaf nul, dus is de gemiddelde spanning de helft
+= tijdens het laden is de gemiddelde spanning de helft van V
 x de helft van de lading zit op de andere plaat | Op beide platen zit evenveel lading, met tegengesteld teken. Die geeft geen factor ½.
 x de helft van de energie verdwijnt in het diëlektricum | De formule geldt ook zonder diëlektricum.
 U De eerste lading kost bijna geen arbeid, de laatste kost de volle spanning. In een (V,q)-diagram is de energie de oppervlakte van een driehoek.

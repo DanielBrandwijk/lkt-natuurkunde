@@ -125,15 +125,16 @@ const plek = (orde, l) => { const i = orde.indexOf(l.ld[0].slice(0, 3)); return 
 const MIN_PER_VRAAG = 70;     // ruwe schatting: studietijd per toetsvraag, inclusief herhalen
 export const PROEF_UREN = 10; // drie proeftoetsen met nabespreking
 export function plan(nu = new Date()) {
+  const klaar = new Set(opslag.alles().filter((x) => x.s === 'proef').map((x) => x.k)).size, proefMin = Math.round(PROEF_UREN * 60 * (3 - klaar) / 3);
   const { subs, domeinen } = kaart(), week = opslag.inst('minuten', 60), toets = opslag.inst('toetsdatum', '');
   const werk = SUBS.map((s) => {
     const d = domeinen[s.domein.id], pd = (d.goed + 1) / (d.n + 2), p = (subs[s.id].goed + 2 * pd) / (subs[s.id].n + 2);
     return { s, zwak: 1 - p, belang: s.gewicht * (1 - p), min: subs[s.id].kleur === 'groen' ? 0 : Math.round(s.gewicht * MIN_PER_VRAAG * (0.5 + 1 - p) / 5) * 5 };
   }).filter((x) => x.min > 0).sort((a, b) => b.belang - a.belang);
-  const begin = leerweek(nu), totaal = werk.reduce((t, x) => t + x.min, 0) + PROEF_UREN * 60;
+  const begin = leerweek(nu), totaal = werk.reduce((t, x) => t + x.min, 0) + proefMin;
   const start = dag(opslag.inst('planStart', iso(begin)));
   const weken = [];
-  const rij = [...werk.map((x) => ({ s: x.s, min: x.min })), { proef: true, min: PROEF_UREN * 60 }];
+  const rij = [...werk.map((x) => ({ s: x.s, min: x.min })), ...(proefMin ? [{ proef: true, min: proefMin }] : [])];
   for (let i = 0; rij.length && i < 400; i++) {
     const m = plusDagen(begin, 7 * i), sleutel = iso(m), nr = Math.round((m - start) / DAG / 7) + 1;
     const rust = opslag.laatste('rust', sleutel) ?? (nr > 0 && nr % 8 === 0);

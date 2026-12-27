@@ -3,8 +3,8 @@ import { bron } from '../bron.js';
 export default bron(String.raw`
 #o01 5.1.1 i
 V In een gaatjescamera staat het beeld op de achterwand op zijn kop. Hoe komt dat?
-= licht gaat rechtdoor, dus stralen van boven en onder kruisen elkaar in het gaatje
-x het gaatje breekt het licht zoals een lens | In een gaatje zit geen andere stof. Er is geen breking.
+= licht gaat rechtdoor, dus de stralen kruisen elkaar in het gaatje
+x het gaatje breekt het licht zoals een bolle lens dat ook doet | In een gaatje zit geen andere stof. Er is geen breking.
 x licht kaatst tegen de rand van het gaatje terug | Het licht dat het beeld maakt, gaat zonder terugkaatsing door het gaatje.
 x de achterwand spiegelt het beeld om | Het beeld staat al op zijn kop als het de achterwand raakt.
 U Een straal van de top van een boom gaat door het gaatje schuin naar beneden. Een straal van de voet gaat schuin omhoog. Het beeld is dus omgekeerd.
@@ -39,8 +39,8 @@ B 0
 
 #o05 5.1.2 i
 V Een evenwijdige lichtbundel valt op een holle (negatieve) lens. Hoe is de bundel na de lens?
-= divergent, alsof het licht uit het brandpunt vóór de lens komt
-x convergent, naar het brandpunt achter de lens | Dit doet een bolle (positieve) lens.
+= divergent, alsof hij uit het brandpunt vóór de lens komt
+x convergent, zodat het licht samenkomt achter de lens | Dit doet een bolle (positieve) lens.
 x evenwijdig, maar smaller | Een lens met een brandpuntsafstand verandert de richting van de stralen.
 x evenwijdig, maar breder | Achter de lens wordt de bundel steeds breder. Hij is dus niet evenwijdig.
 U Een holle lens spreidt het licht. De verlengde stralen snijden elkaar in het virtuele brandpunt aan de kant waar het licht vandaan komt.
@@ -48,8 +48,8 @@ B 0
 
 #o06 5.1.2 i
 V Waarom kun je zonlicht op aarde als een evenwijdige bundel zien, terwijl de zon in alle richtingen straalt?
-= de zon staat zo ver weg dat stralen uit één punt van de zon hier bijna dezelfde richting hebben
-x de dampkring maakt de stralen evenwijdig | De dampkring breekt en verstrooit licht, maar maakt het niet evenwijdig.
+= de zon staat zo ver weg dat de stralen hier bijna dezelfde richting hebben
+x de dampkring breekt de stralen zo dat ze op aarde evenwijdig zijn | De dampkring breekt en verstrooit licht, maar maakt het niet evenwijdig.
 x de zon zendt alleen licht uit in de richting van de aarde | De zon straalt naar alle kanten.
 x de zon is groter dan de aarde | De grootte van de zon zorgt juist voor kleine verschillen in richting, ongeveer 0,5°.
 U Een divergente bundel wordt op grote afstand over een klein stukje bijna evenwijdig. Daarom kun je met zonlicht het brandpunt van een lens vinden.
@@ -93,7 +93,7 @@ B 0
 
 #o11 5.1.4 i
 V Je ziet een wit vel papier vanuit alle hoeken van de kamer even goed. Hoe komt dat?
-= het ruwe oppervlak kaatst licht diffuus terug, in alle richtingen
+= het ruwe oppervlak kaatst licht diffuus terug
 x het papier zendt zelf licht uit | In het donker zie je het papier niet. Het is geen lichtbron.
 x het oppervlak kaatst licht spiegelend terug | Dan zou je alleen vanuit één richting een felle weerkaatsing zien.
 x het papier breekt het licht naar je oog toe | Je ziet teruggekaatst licht, geen licht dat door het papier heen is gebroken.
@@ -102,7 +102,7 @@ B 0
 
 #o12 5.1.4 i
 V Waarom is een nat wegdek 's nachts voor een automobilist donkerder dan een droog wegdek?
-= het water maakt het oppervlak glad, waardoor het licht van de koplampen vooral naar voren wordt teruggekaatst
+= het gladde water kaatst het licht van de koplampen vooral naar voren
 x water neemt al het licht op | Een dunne laag water neemt bijna geen zichtbaar licht op.
 x het natte wegdek kaatst het licht diffuus in alle richtingen terug | Dat doet juist een droog, ruw wegdek. Daarvan komt wel licht terug bij de bestuurder.
 x de koplampen geven minder licht als het regent | De lampen geven evenveel licht.
@@ -421,10 +421,10 @@ B 18
 
 #o48 5.1.5 i p3
 V Twee vlakke spiegels staan loodrecht op elkaar. Een lichtstraal kaatst eerst op de ene en dan op de andere spiegel, in een vlak loodrecht op beide spiegels. In welke richting gaat de straal weg?
-= evenwijdig aan de invallende straal, maar in tegengestelde richting
+= evenwijdig aan de invallende straal, maar tegengesteld
 x loodrecht op de invallende straal | De twee terugkaatsingen draaien de straal samen 180°, niet 90°.
 x in dezelfde richting als de invallende straal | Elke spiegel keert één component van de richting om. Na twee keer zijn beide componenten omgekeerd.
-x dat hangt af van de hoek van inval | Voor elke hoek van inval is de totale draaiing 180°.
+x dat hangt af van de hoek van inval op de eerste spiegel | Voor elke hoek van inval is de totale draaiing 180°.
 U De ene spiegel keert de horizontale component om, de andere de verticale. Met drie spiegels werkt dit in de ruimte ook. Zo werkt een fietsreflector.
 B 17
 `);

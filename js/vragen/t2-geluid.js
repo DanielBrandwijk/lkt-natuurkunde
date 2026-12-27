@@ -106,7 +106,7 @@ B 12
 
 #n13 3.2.4 k
 V Waarom wordt geluid in de omgeving vaak gemeten in dB(A)?
-= omdat de meting dan rekening houdt met de gevoeligheid van het oor per frequentie
+= omdat de meting dan de gevoeligheid van het oor meeweegt
 x omdat de meting dan het gemiddelde over een hele dag geeft | De A geeft een weging naar frequentie aan, geen gemiddelde over tijd.
 x omdat de meting dan alleen het hardste geluid telt | Dat is een piekmeting.
 U Het A-filter verzwakt vooral lage tonen, omdat je oor daar minder gevoelig voor is.
@@ -130,8 +130,8 @@ B 0
 
 #n16 3.2.5 i
 V Een aangeslagen stemvork klinkt zacht. Zet je de voet op een tafel, dan klinkt hij veel harder. Waarom?
-= de tafel trilt mee en brengt met zijn grote oppervlak meer lucht in trilling
-x de tafel voegt energie toe aan de stemvork | De energie komt van de stemvork zelf. Die klinkt daardoor ook korter.
+= de tafel trilt mee en brengt meer lucht in trilling
+x de tafel voegt energie toe aan de trillende stemvork | De energie komt van de stemvork zelf. Die klinkt daardoor ook korter.
 x de tafel verhoogt de frequentie van de toon | De tafel trilt mee met dezelfde frequentie.
 U Een smalle stemvork duwt de lucht vooral om zich heen. Een groot vlak geeft de trilling veel beter door.
 B 0
@@ -204,7 +204,7 @@ B 14
 #n25 3.2.7 i
 V Harder geluid met dezelfde toon valt op een dynamische microfoon. Waarom wordt de spanning groter?
 = de spoel beweegt sneller, zodat de flux sneller verandert
-x de spoel krijgt meer windingen | Het aantal windingen ligt vast.
+x de spoel krijgt meer windingen door het harde geluid | Het aantal windingen ligt vast.
 x de magneet wordt sterker | De magneet verandert niet door geluid.
 U Bij gelijke frequentie en grotere amplitude is de snelheid groter. Volgens Faraday is de spanning dan groter.
 B 15
@@ -227,7 +227,7 @@ B 11
 
 #n28 3.2.8 i
 V Bij een echografie van iets vlak onder de huid kiest men een hogere frequentie dan bij diepe organen. Waarom?
-= een hogere frequentie geeft een kleinere golflengte en dus meer detail, maar dringt minder diep door
+= een hogere frequentie geeft meer detail, maar dringt minder diep door
 x een hogere frequentie geeft een grotere golflengte en dringt dieper door | Bij gelijke snelheid hoort bij een hogere frequentie een kleinere golflengte.
 x een hogere frequentie gaat veel sneller door het weefsel | De snelheid in weefsel hangt vrijwel niet van de frequentie af.
 U Details die kleiner zijn dan de golflengte zijn niet te onderscheiden. Weefsel dempt hoge frequenties sterker.
@@ -259,8 +259,8 @@ B 0
 
 #n32 3.2.9 i
 V In een kale gymzaal galmt het sterk. Welke maatregel vermindert het galmen het meest?
-= panelen van zacht, poreus materiaal aan wanden en plafond
-x een extra dikke betonnen muur | Die houdt geluid naar buiten tegen, maar kaatst het binnen juist terug.
+= panelen van zacht, poreus materiaal aan de wanden
+x een extra dikke betonnen muur aan de buitenkant | Die houdt geluid naar buiten tegen, maar kaatst het binnen juist terug.
 x gladde tegels aan wanden en plafond | Harde, gladde vlakken kaatsen geluid sterk terug.
 U In poreus materiaal wordt trillingsenergie door wrijving omgezet in warmte. Absorberen is iets anders dan isoleren.
 B 0
@@ -310,8 +310,8 @@ B 12
 
 #n38 3.2.11 i
 V Een gitarist drukt een snaar in bij een fret, verder naar de klankkast toe. Waarom wordt de toon hoger?
-= het trillende deel van de snaar is korter, dus is de golflengte van de grondtoon kleiner
-x de golfsnelheid in de snaar wordt veel groter | De spankracht verandert bij het indrukken maar heel weinig.
+= het trillende deel is korter, dus de golflengte is kleiner
+x de snaar is veel strakker, dus de golfsnelheid is groter | De spankracht verandert bij het indrukken maar heel weinig.
 x de snaar trilt met een grotere amplitude | De amplitude bepaalt hoe hard de toon is, niet hoe hoog.
 U $f=\frac{v}{2L}$. Bij gelijke $v$ geeft een kleinere $L$ een hogere frequentie.
 B 12
@@ -343,7 +343,7 @@ B 11
 
 #n42 3.2.12 k
 V Wanneer treedt er resonantie op?
-= als een voorwerp wordt aangedreven met een frequentie die (bijna) gelijk is aan zijn eigenfrequentie
+= als een voorwerp wordt aangedreven met (bijna) zijn eigenfrequentie
 x als een voorwerp wordt aangedreven met een zo hoog mogelijke frequentie | Ver boven de eigenfrequentie kan het voorwerp de trilling niet volgen.
 x als een voorwerp wordt aangedreven met een zo groot mogelijke kracht | Ook een kleine kracht geeft bij de goede frequentie een grote amplitude.
 U Bij resonantie komt elke duw op het goede moment, zodat de energie zich ophoopt.
@@ -351,7 +351,7 @@ B 0
 
 #n43 3.2.12 i
 V Je wilt een kind op een schommel met kleine duwtjes steeds hoger laten gaan. Hoe duw je?
-= één keer per schommeltijd, steeds op hetzelfde punt van de beweging
+= één keer per schommeltijd, steeds op hetzelfde punt
 x zo vaak mogelijk per seconde | Dan duw je ook tegen de beweging in en neem je energie weg.
 x met een willekeurige tijd tussen de duwtjes | Dan helpen sommige duwtjes en werken andere tegen.
 U De frequentie van het duwen is dan gelijk aan de eigenfrequentie. Dat is resonantie.
@@ -427,7 +427,7 @@ B 0
 
 #n52 3.2.14 i
 V Je zet muziek veel zachter. De bas lijkt dan meer te verdwijnen dan de zang. Waarom?
-= bij lage niveaus is het oor voor lage tonen veel minder gevoelig dan voor middentonen
+= bij lage niveaus is het oor voor lage tonen veel minder gevoelig
 x lage tonen worden door de lucht sterker gedempt dan hoge tonen | Lucht dempt juist hoge tonen sterker.
 x lage tonen gaan langzamer en komen te laat aan | Alle tonen gaan in lucht vrijwel even snel.
 U In het isofonendiagram lopen de lijnen bij lage niveaus links steil omhoog. Bij hoge niveaus zijn ze vlakker.

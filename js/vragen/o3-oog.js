@@ -12,7 +12,7 @@ B 0
 
 #l02 5.3.1 i
 V Waar in het oog wordt licht het sterkst gebroken?
-= bij het hoornvlies, op de overgang van lucht naar oog
+= bij het hoornvlies
 x bij de ooglens | De ooglens regelt het scherpstellen, maar levert maar ongeveer een derde van de totale sterkte.
 x bij het netvlies | Op het netvlies wordt het licht opgevangen, niet gebroken.
 x bij de pupil | De pupil is een opening. Daar breekt licht niet.
@@ -59,7 +59,7 @@ B 18
 V Waarom zie je onder water zonder duikbril wazig, ook als je maximaal accommodeert?
 = de overgang van water naar hoornvlies breekt het licht nauwelijks
 x water houdt het licht tegen | Helder water laat over enkele meters genoeg licht door.
-x de ooglens wordt door de waterdruk platgedrukt | Dat effect speelt hier geen rol. In een duikbril is de druk bijna gelijk en zie je wel scherp.
+x de ooglens wordt door de waterdruk platgedrukt en breekt minder | Dat effect speelt hier geen rol. In een duikbril is de druk bijna gelijk en zie je wel scherp.
 x water breekt het licht te sterk naar het oog toe | Het oog krijgt juist te weinig breking. Het beeld zou achter het netvlies komen.
 U Water (1,33) en hoornvlies (1,38) hebben bijna dezelfde brekingsindex. Het hoornvlies verliest daardoor bijna al zijn sterkte. Met een duikbril zit er weer lucht voor het oog.
 B 18
@@ -84,7 +84,7 @@ B 18
 
 #l10 5.3.3 i
 V Waarom hebben veel mensen vanaf ongeveer 45 jaar een leesbril nodig?
-= de ooglens wordt stijver en kan minder bol worden, zodat het nabijheidspunt verder weg komt
+= de ooglens wordt stijver, zodat het nabijheidspunt verder weg komt
 x de ooglens wordt steeds boller, zodat het vertepunt dichterbij komt | Dan zouden ze juist in de verte slecht zien.
 x het hoornvlies wordt dikker en laat minder licht door | Meer licht helpt wel bij lezen, maar het probleem is het scherpstellen.
 x het oog wordt korter, zodat het beeld achter het netvlies valt | De lengte van een volwassen oog verandert nauwelijks.
@@ -120,7 +120,7 @@ B 18
 
 #l14 5.3.4 i
 V Je gebruikt een vergrootglas om een vergroot, rechtopstaand beeld van een postzegel te zien. Waar moet de postzegel liggen?
-= binnen de brandpuntsafstand of in het brandpunt van de lens
+= binnen de brandpuntsafstand van de lens
 x tussen 1 en 2 keer de brandpuntsafstand | Dan ontstaat er een reëel, omgekeerd beeld aan de andere kant.
 x precies op 2 keer de brandpuntsafstand | Dan is het beeld reëel, omgekeerd en even groot.
 x verder dan 2 keer de brandpuntsafstand | Dan is het beeld reëel, omgekeerd en verkleind.

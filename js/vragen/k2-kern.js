@@ -39,9 +39,9 @@ B 0
 
 #q05 6.2.2 i
 V Waarom neemt een plant koolstof-14 op dezelfde manier op als koolstof-12?
-= de elektronen zijn gelijk verdeeld, dus is het chemische gedrag vrijwel gelijk
-x de kernen zijn gelijk | De kern van koolstof-14 heeft twee neutronen meer.
-x de massa's zijn gelijk | De massa verschilt ongeveer 17%.
+= beide hebben dezelfde elektronenverdeling
+x beide hebben precies dezelfde kernen | De kern van koolstof-14 heeft twee neutronen meer.
+x de massa's zijn precies gelijk | De massa verschilt ongeveer 17%.
 U Chemische reacties gaan over de elektronen. Daarom kun je een radioactieve isotoop als tracer gebruiken.
 B 0
 
@@ -113,8 +113,8 @@ B 15
 
 #q14 6.2.4 i
 V Waarom is een alfabron in je longen veel gevaarlijker dan dezelfde bron buiten je lichaam?
-= van buiten houdt de dode huidlaag de straling tegen, van binnen komt alle energie in levend weefsel
-x in de longen vervallen de kernen sneller | De halveringstijd hangt niet af van de omgeving.
+= binnen komt alle energie in levend weefsel, buiten in de dode huidlaag
+x in de longen vervallen de kernen sneller, omdat het daar warm is | De halveringstijd hangt niet af van de omgeving.
 x in de longen verandert alfastraling in gammastraling | De soort straling wordt bepaald door de kern.
 U Alfastraling ioniseert sterk over een heel korte afstand. Dit speelt bij radon in huis.
 B 0
@@ -138,7 +138,7 @@ B 0
 
 #q17 6.2.5 k
 V Welke eigenschappen heeft een neutrino?
-= geen lading, een heel kleine massa en nauwelijks wisselwerking met stof
+= geen lading en een heel kleine massa
 x geen lading en ongeveer de massa van een proton | Dat is een neutron.
 x een positieve lading en de massa van een elektron | Dat is een positron.
 U Er gaan elke seconde vele miljarden neutrino's van de zon door je heen, vrijwel zonder gevolg.
@@ -171,7 +171,7 @@ B 21
 
 #q21 6.2.6 i
 V Bij een kernsplijting is de massa van de producten samen kleiner dan de massa vóór de reactie. Waar is het verschil gebleven?
-= in de energie die vrijkomt, vooral als kinetische energie van de producten
+= in de vrijgekomen energie, vooral beweging van de producten
 x in elektronen die bij de splijting vernietigd worden | Er verdwijnen geen elektronen. Ook het aantal kerndeeltjes blijft gelijk.
 x in neutronen die bij de splijting verdwijnen | De neutronen komen vrij, maar verdwijnen niet. Ze zijn meegeteld bij de producten.
 U Massa en energie zijn gelijkwaardig: $E=\Delta mc^2$. Het aantal kerndeeltjes blijft behouden.
@@ -219,9 +219,9 @@ B 21
 
 #q27 6.2.8 i
 V Twee preparaten bevatten evenveel radioactieve kernen. Preparaat A heeft een halveringstijd van 1 uur, preparaat B van 1 jaar. Welke heeft op dit moment de grootste activiteit?
-= A, want de kernen hebben per seconde een grotere kans om te vervallen
+= A, want elke kern heeft per seconde meer kans om te vervallen
 x B, want de kernen blijven langer straling geven | B straalt langer, maar per seconde vervallen er minder kernen.
-x ze zijn gelijk, want er zijn evenveel kernen | De activiteit hangt ook af van de vervalconstante.
+x ze zijn gelijk, want er zijn in beide evenveel kernen aanwezig | De activiteit hangt ook af van de vervalconstante.
 U $A=\lambda N$ en $\lambda=\frac{0,693}{T_{1/2}}$. Een korte halveringstijd geeft bij gelijke $N$ een hoge activiteit.
 B 21
 
@@ -278,7 +278,7 @@ B 0
 
 #q34 6.2.10 i
 V Waarom kun je de ouderdom van dinosaurusbotten (meer dan 66 miljoen jaar) niet met koolstof-14 bepalen?
-= er is na zoveel halveringstijden geen meetbare hoeveelheid koolstof-14 meer over
+= er is bijna geen koolstof-14 meer over om te meten
 x dinosaurussen namen geen koolstof-14 op | Alle levende dieren krijgen koolstof-14 binnen via hun voedsel.
 x koolstof-14 vervalt in botten langzamer dan in hout | De halveringstijd hangt niet af van het materiaal.
 U Na ongeveer 50 000 jaar is de methode onbruikbaar. Voor oude gesteenten gebruik je bijvoorbeeld kalium-40 of uranium.
@@ -371,8 +371,8 @@ B 0
 
 #q45 6.2.13 k
 V Waar komt in Nederland een groot deel van de natuurlijke achtergrondstraling vandaan?
-= van radioactieve stoffen in de bodem en bouwmaterialen, zoals radon in huis
-x van zendmasten en mobiele telefoons | Dat is geen ioniserende straling.
+= van radioactieve stoffen in de bodem en in bouwmaterialen
+x van zendmasten, mobiele telefoons en hoogspanningskabels | Dat is geen ioniserende straling.
 x van kerncentrales in de omgeving | Hun bijdrage is bij normaal gebruik heel klein, en het is geen natuurlijke bron.
 U Andere natuurlijke bronnen zijn kosmische straling en kalium-40 in je eigen lichaam.
 B 0

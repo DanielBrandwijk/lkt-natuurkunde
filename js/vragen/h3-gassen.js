@@ -64,7 +64,7 @@ B 10
 
 #t08 2.4.3 i
 V Onder een microscoop zie je rookdeeltjes in lucht schokkerig bewegen. Waardoor komt deze Brownse beweging?
-= onzichtbare luchtmoleculen botsen van alle kanten onregelmatig tegen de rookdeeltjes
+= luchtmoleculen botsen onregelmatig tegen de rookdeeltjes
 x rookdeeltjes stoten elkaar steeds af | De beweging is er ook als er maar één rookdeeltje is.
 x warme lucht stroomt langs de rookdeeltjes | Door stroming bewegen alle deeltjes samen dezelfde kant op. Hier beweegt elk deeltje anders.
 x het licht van de microscoop duwt tegen de rookdeeltjes | De beweging hangt af van de temperatuur en gaat ook door bij zwak licht.
@@ -82,7 +82,7 @@ B 10
 
 #t10 2.4.3 i
 V Moleculen in lucht hebben snelheden van honderden meters per seconde. Toch ruik je parfum aan de andere kant van een lokaal pas na een tijd. Hoe komt dat?
-= de moleculen botsen voortdurend en veranderen steeds van richting
+= de moleculen botsen steeds en veranderen dan van richting
 x parfummoleculen bewegen niet uit zichzelf | Alle moleculen boven 0 K bewegen.
 x alleen de langzaamste moleculen bereiken je neus | De snelheid van losse moleculen is niet het probleem, maar hun kronkelige weg.
 x de zwaartekracht houdt de moleculen op de tafel | De kinetische energie is daar veel te groot voor. Anders zou ook lucht op de grond liggen.
@@ -91,7 +91,7 @@ B 10
 
 #t11 2.4.3 i p3
 V Je bekijkt grote en kleine stofdeeltjes in hetzelfde water. Bij welke deeltjes is de Brownse beweging het best te zien en waarom?
-= bij de kleine, want de botsingen vallen minder goed tegen elkaar weg en de massa is klein
+= bij de kleine, want de botsingen heffen elkaar minder goed op
 x bij de grote, want die worden door meer moleculen geraakt | Meer botsingen betekent juist dat het gemiddelde vlakker wordt.
 x bij de grote, want die hebben meer kinetische energie | Bij gelijke temperatuur is de gemiddelde kinetische energie gelijk.
 x bij beide even goed, want de temperatuur is gelijk | De gemiddelde kinetische energie is gelijk, maar kleine deeltjes hebben dan een grotere snelheid.
@@ -109,9 +109,9 @@ B 10
 
 #t13 2.4.4 i
 V Je halveert het volume van een gas bij constante temperatuur. De druk wordt 2 keer zo groot. Welke verklaring klopt?
-= er zijn 2 keer zoveel botsingen per seconde op elke cm^2 wand
+= er zijn 2 keer zoveel botsingen per seconde op elke cm^2
 x elke botsing is 2 keer zo hard | Bij gelijke temperatuur blijft de gemiddelde snelheid gelijk. De botsingen zijn dus even hard.
-x er zijn 2 keer zoveel moleculen in het vat | Het aantal moleculen blijft gelijk. Ze zitten alleen in een kleinere ruimte.
+x er zitten 2 keer zoveel moleculen in het vat als eerst | Het aantal moleculen blijft gelijk. Ze zitten alleen in een kleinere ruimte.
 x de moleculen zijn 2 keer zo klein geworden | De moleculen veranderen niet. De ruimte ertussen wel.
 U Bij een halve ruimte zijn er 2 keer zoveel moleculen per cm^3. De snelheid verandert niet, dus alleen het aantal botsingen neemt toe.
 B 10

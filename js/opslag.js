@@ -1,5 +1,5 @@
 // Alles is een gebeurtenis die alleen wordt toegevoegd. Daardoor kunnen telefoon en laptop elkaar niet overschrijven.
-// { id, op (ms), s: 'antw' | 'inst' | 'rust' | 'meld' | 'oordeel', k: sleutel, w: waarde, n: 1 = nog niet verstuurd }
+// { id, op (ms), s: 'antw' | 'inst' | 'rust' | 'meld' | 'oordeel' | 'proef' | 'fout', k: sleutel, w: waarde, n: 1 = nog niet verstuurd }
 let db = null, lijst = [];
 const ids = new Set();
 export async function start() {
@@ -17,11 +17,14 @@ function zet(rijen) {
   return new Promise((ok, fout) => { const t = db.transaction('g', 'readwrite'); rijen.forEach((x) => t.objectStore('g').put(x)); t.oncomplete = () => ok(); t.onerror = t.onabort = () => fout(t.error); });
 }
 export const alles = () => lijst;
-export async function voegToe(s, k, w) {
-  const x = { id: crypto.randomUUID(), op: Date.now(), s, k, w, n: 1 };
-  lijst.push(x); ids.add(x.id);
-  await zet([x]);
+export const voegToe = (s, k, w) => voegAllesToe([[s, k, w]]);
+// Meer tegelijk gaat in één keer naar de schijf: alles of niets.
+export async function voegAllesToe(rijen) {
+  const op = Date.now(), nieuw = rijen.map(([s, k, w]) => ({ id: crypto.randomUUID(), op, s, k, w, n: 1 }));
+  await zet(nieuw);
+  nieuw.forEach((x) => { lijst.push(x); ids.add(x.id); });
   document.dispatchEvent(new Event('gewijzigd'));
+  return nieuw;
 }
 export async function binnen(rijen) {
   const nieuw = rijen.filter((x) => !ids.has(x.id));

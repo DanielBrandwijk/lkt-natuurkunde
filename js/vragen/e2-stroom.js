@@ -3,7 +3,7 @@ import { bron } from '../bron.js';
 export default bron(String.raw`
 #f01 4.4.1 i
 V Je doet het licht aan en de lamp brandt vrijwel meteen. Toch bewegen de elektronen in de draad gemiddeld minder dan een paar millimeter per seconde. Hoe kan dat?
-= het elektrische veld ontstaat vrijwel meteen in de hele kring, zodat alle elektronen tegelijk gaan bewegen
+= het elektrische veld ontstaat vrijwel meteen in de hele kring
 x de eerste elektronen gaan wel met bijna de lichtsnelheid van schakelaar naar lamp | De gemiddelde snelheid langs de draad is overal klein.
 x de lamp heeft een voorraad stroom opgeslagen | Een lamp slaat geen stroom op. De elektronen zitten al overal in de draad.
 U Vergelijk het met een volle tuinslang: draai de kraan open en er komt meteen water uit het andere eind.
@@ -121,7 +121,7 @@ B 14
 
 #f15 4.4.4 i p3
 V Welke component is ohms?
-= een constantaandraad waarvan de stroom recht evenredig is met de spanning
+= een constantaandraad: de stroom is evenredig met de spanning
 x een ledlampje dat pas vanaf ongeveer 2 V stroom doorlaat | De verhouding tussen spanning en stroom is niet constant.
 x een NTC-weerstand die door de stroom opwarmt | De weerstand daalt bij opwarmen, dus de grafiek buigt.
 x een gloeilamp die van koud naar wit gloeiend gaat | De weerstand neemt sterk toe met de temperatuur.
@@ -233,9 +233,9 @@ B 14
 
 #f28 4.4.8 k
 V Wat betekent de effectieve waarde van een wisselspanning?
-= de gelijkspanning die in dezelfde weerstand gemiddeld evenveel vermogen geeft
+= de gelijkspanning die in een weerstand gemiddeld evenveel vermogen geeft
 x de gemiddelde waarde van de spanning over een hele periode | Dat gemiddelde is nul, want de spanning is even vaak positief als negatief.
-x de grootste waarde die de spanning bereikt | Dat is de maximale waarde of amplitude.
+x de grootste waarde die de spanning tijdens een hele periode bereikt | Dat is de maximale waarde of amplitude.
 U Het vermogen hangt af van $V^2$. De effectieve waarde is de wortel uit het gemiddelde van $V^2$ (rms).
 B 14
 
@@ -294,7 +294,7 @@ B 14
 
 #f35 4.4.10 i
 V Door een defect raakt de fasedraad de metalen buitenkant van een wasmachine met randaarde. Wat is de taak van de aarddraad?
-= de lekstroom direct naar de aarde leiden, zodat de beveiliging de stroom uitschakelt
+= de lekstroom naar de aarde leiden, zodat de beveiliging uitschakelt
 x de stroom door het apparaat kleiner maken | De aarddraad voert bij normaal gebruik geen stroom en verandert niets aan het apparaat.
 x de stroom terugleiden naar de meterkast bij normaal gebruik | Dat doet de nuldraad.
 U Door de aarddraad loopt bij een defect meteen een stroom. De aardlekschakelaar of de zekering schakelt dan uit voordat iemand het apparaat aanraakt.
@@ -302,8 +302,8 @@ B 0
 
 #f36 4.4.10 i
 V Wanneer schakelt een aardlekschakelaar uit?
-= als de stroom in de fasedraad en de nuldraad te veel van elkaar verschilt
-x als de totale stroom in een groep te groot wordt | Dat doet de zekering of installatieautomaat.
+= als de stroom in de fasedraad en in de nuldraad te veel verschilt
+x als de totale stroom in een groep te groot wordt door te veel apparaten | Dat doet de zekering of installatieautomaat.
 x als de spanning in huis te hoog wordt | Een aardlekschakelaar vergelijkt stromen en meet geen spanning.
 U Een verschil betekent dat er stroom weglekt, bijvoorbeeld door een persoon. In huis is de grens meestal 30 mA.
 B 0
@@ -327,8 +327,8 @@ B 0
 
 #f39 4.4.10 i p3
 V Waarom zijn de stopcontacten in een huis parallel aangesloten en niet in serie?
-= dan krijgt elk apparaat de volle netspanning en werkt het onafhankelijk van de andere
-x dan is de totale stroom kleiner | Parallel is de totale stroom juist de som van alle stromen.
+= dan krijgt elk apparaat de volle netspanning, los van de andere
+x dan is de totale stroom kleiner, zodat de draden minder warm worden | Parallel is de totale stroom juist de som van alle stromen.
 x dan is de totale weerstand groter | Parallel wordt de totale weerstand kleiner bij elk extra apparaat.
 x dan is er geen zekering nodig | Juist omdat de stroom oploopt, is een zekering nodig.
 U In serie zouden de apparaten de 230 V moeten verdelen. Zet je er één uit, dan gaan ze allemaal uit.

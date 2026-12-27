@@ -169,8 +169,8 @@ B 8
 
 #k20 3.1.5 i
 V Welke beweging is een harmonische trilling, als je wrijving verwaarloost?
-= een blokje dat aan een veer op en neer gaat, met een uitwijking binnen het gebied waar de wet van Hooke geldt
-x een bal die steeds op de grond stuitert | Tussen twee botsingen is de kracht constant, niet evenredig met een uitwijking.
+= een blokje aan een veer bij een kleine uitwijking
+x een bal die steeds weer omhoog stuitert vanaf de grond | Tussen twee botsingen is de kracht constant, niet evenredig met een uitwijking.
 x een slinger die je vanaf 80° loslaat | Bij grote hoeken is de kracht niet meer evenredig met de uitwijking.
 U Bij een veer geldt $F=-ku$. Een slinger is alleen bij kleine hoeken bij benadering harmonisch.
 B 8
@@ -291,7 +291,7 @@ B 11
 
 #k34 3.1.9 k
 V Wat zegt het beginsel van Huygens?
-= elk punt van een golffront is een bron van nieuwe golfjes, die samen het volgende golffront vormen
+= elk punt van een golffront is een bron van nieuwe golfjes
 x elke golf plant zich in alle stoffen even snel voort | De snelheid hangt van de stof af.
 x elke golf bestaat uit deeltjes die rechtuit bewegen | Dat past bij het deeltjesmodel van Newton voor licht.
 U Het nieuwe golffront raakt aan alle elementaire golven. Zo verklaar je terugkaatsing, breking en buiging.
@@ -323,7 +323,7 @@ B 0
 
 #k38 3.1.10 i
 V Een touw hangt met een lichte ring om een gladde verticale paal, zodat het uiteinde vrij op en neer kan. Een puls omhoog komt aan. Wat gebeurt er?
-= de puls kaatst rechtop terug, en het uiteinde gaat even 2 keer zo ver omhoog als de puls hoog is
+= de puls kaatst rechtop terug, het uiteinde gaat 2 keer zo hoog als de puls
 x de puls kaatst omgekeerd terug en het uiteinde blijft op zijn plaats | Dat gebeurt bij een vast uiteinde.
 x de puls verdwijnt, want het uiteinde beweegt mee | De energie kan niet weg en komt terug met de puls.
 U Bij een los uiteinde is er geen fasesprong. De heengaande en teruggaande puls versterken elkaar daar.
@@ -339,7 +339,7 @@ B 0
 
 #k40 3.1.11 i
 V Golven gaan door een opening. In welke situatie is de buiging het sterkst?
-= als de opening ongeveer even groot is als de golflengte of kleiner
+= als de opening niet groter is dan de golflengte
 x als de opening veel groter is dan de golflengte | Dan gaan de golven vrijwel rechtdoor, met een duidelijke schaduw.
 x de buiging is bij elke opening even sterk | De verhouding tussen golflengte en opening bepaalt de buiging.
 U Grote golflengte of kleine opening: veel buiging.
@@ -347,9 +347,9 @@ B 0
 
 #k41 3.1.11 i
 V Je staat in de gang naast een open deur. Je hoort iemand in de kamer praten, maar je ziet die persoon niet. Er zijn geen spiegelende wanden. Wat is de belangrijkste reden?
-= de golflengte van spraak is vergelijkbaar met de deurbreedte, die van licht is veel kleiner
+= de golflengte van spraak is veel groter dan die van licht
 x geluid gaat sneller door een opening dan licht | Licht gaat veel sneller. De snelheid bepaalt de buiging niet.
-x licht kan niet buigen, geluid wel | Licht buigt ook, maar dat merk je pas bij heel kleine openingen.
+x licht kan helemaal niet om een rand buigen, geluid wel | Licht buigt ook, maar dat merk je pas bij heel kleine openingen.
 U Geluid van 340 Hz heeft een golflengte van ongeveer 1 m. Zichtbaar licht zit rond 0,5 μm en buigt bij een deur onmerkbaar.
 B 0
 
@@ -380,7 +380,7 @@ B 0
 
 #k45 3.1.12 i
 V Twee even grote, tegengestelde pulsen lopen over een touw naar elkaar toe. Op één moment is het touw helemaal recht. Waar is de energie van de pulsen dan?
-= in de beweging van het touw, want de stukjes touw hebben op dat moment snelheid
+= in de beweging van de stukjes touw, want die hebben dan snelheid
 x de energie is verdwenen, want de pulsen heffen elkaar op | De uitwijkingen heffen elkaar op, de energie niet. Even later lopen de pulsen gewoon verder.
 x in de muren waaraan het touw vastzit | De pulsen zijn daar nog niet.
 U Uitwijking nul betekent niet snelheid nul. Vergelijk het met een slinger in de evenwichtsstand.
@@ -413,7 +413,7 @@ B 0
 
 #k49 3.1.13 i
 V Een koptelefoon met actieve ruisonderdrukking maakt zelf geluid. Hoe wordt het bij je oor stiller?
-= het gemaakte geluid is in tegenfase met het lawaai, zodat de drukverschillen elkaar grotendeels opheffen
+= het gemaakte geluid is in tegenfase met het lawaai en dooft het grotendeels uit
 x het gemaakte geluid is in fase met het lawaai, zodat je het verschil niet hoort | In fase versterken de golven elkaar.
 x het gemaakte geluid heeft een veel hogere frequentie en verdringt het lawaai | Golven met een andere frequentie doven elkaar niet blijvend uit.
 U Dit is destructieve interferentie. Het werkt het best bij gelijkmatig, laag geluid zoals van een vliegtuigmotor.

@@ -1,8 +1,8 @@
 // Zorgt dat de app installeerbaar is en ook zonder internet opent. Bij elke uitgave de versie ophogen.
-const CACHE = 'lkt-v5';
+const CACHE = 'lkt-v6';
 const BESTANDEN = [
   './', './index.html', './styles.css', './config.js', './manifest.webmanifest',
-  './js/app.js', './js/bron.js', './js/figuur.js', './js/formule.js', './js/formules.js', './js/fsrs.js', './js/hulp.js', './js/opslag.js', './js/stand.js', './js/stof.js', './js/sync.js',
+  './js/app.js', './js/bron.js', './js/figuur.js', './js/formule.js', './js/formules.js', './js/fsrs.js', './js/hulp.js', './js/opslag.js', './js/proef.js', './js/stand.js', './js/stof.js', './js/sync.js',
   './js/lessen/mechanica.js', './js/lessen/elektriciteit.js', './js/lessen/golven.js', './js/lessen/modern.js', './js/lessen/warmte.js', './js/lessen/optica.js',
   './js/vragen/instap.js', './js/vragen/m1-bewegingen.js', './js/vragen/m2-krachten.js', './js/vragen/m3-behoud.js', './js/vragen/m4-vloeistoffen.js', './js/vragen/e1-lading.js', './js/vragen/e2-stroom.js', './js/vragen/e3-magnetisme.js', './js/vragen/e4-golven.js', './js/vragen/t1-trillingen.js', './js/vragen/t2-geluid.js', './js/vragen/k1-atoom.js', './js/vragen/k2-kern.js', './js/vragen/h1-temperatuur.js', './js/vragen/h2-warmte.js', './js/vragen/h3-gassen.js', './js/vragen/o1-lenzen.js', './js/vragen/o2-golfoptica.js', './js/vragen/o3-oog.js', './js/vragen/w-mechanica.js', './js/vragen/wiskunde.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'

@@ -6,6 +6,7 @@ import { lees, bewaar, iso, dag, leerweek, plusDagen, kort, lang, hussel } from 
 import * as opslag from './opslag.js';
 import * as sync from './sync.js';
 import * as stand from './stand.js';
+import * as proef from './proef.js';
 
 const $ = (s, o = document) => o.querySelector(s);
 const scherm = $('#scherm'), tabs = $('#tabs'), venster = $('#venster');
@@ -18,11 +19,12 @@ let tab = 'vandaag', sessie = null, zoek = '';
 function melding(t) { const m = $('#melding'); m.textContent = t; m.classList.add('aan'); clearTimeout(melding.k); melding.k = setTimeout(() => m.classList.remove('aan'), 4000); }
 function toon(html, boven = true) { scherm.innerHTML = html; if (boven) scrollTo(0, 0); }
 function menu() {
-  tabs.hidden = !!sessie;
-  document.body.classList.toggle('sessie', !!sessie);
+  const vol = !!sessie || proef.actief();
+  tabs.hidden = vol;
+  document.body.classList.toggle('sessie', vol);
   tabs.innerHTML = TABS.map(([id, naam, pad]) => `<button data-tab="${id}"${id === tab ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${pad}"/></svg>${naam}</button>`).join('');
 }
-function teken(boven = true) { menu(); if (sessie) return tekenVraag(); ({ vandaag, kaart, plan, formules, meer })[tab](boven); }
+function teken(boven = true) { menu(); if (proef.actief()) return proef.teken(boven); if (sessie) return tekenVraag(); ({ vandaag, kaart, plan, formules, meer })[tab](boven); }
 const merk = (k) => `<span class="merk ${k}"><b aria-hidden="true">${ICOON[k]}</b> ${stand.WOORD[k]}</span>`;
 const getal = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
 const uren = (m) => `${getal(m / 60)} uur`;
@@ -30,15 +32,17 @@ const uren = (m) => `${getal(m / 60)} uur`;
 /* ---------- vandaag ---------- */
 function vandaag(boven) {
   const klaar = stand.instapKlaar(), open = lees('bezig'), her = stand.herhalen().length, les = stand.volgendeLes(), wisk = opslag.laatste('inst', 'wiskundeKlaar');
-  const blok = [];
+  const blok = [], loopt = proef.lopend();
+  if (loopt) blok.push(proef.kaartje());
   if (open) blok.push(`<section class="kaartje hoofd"><h2>Verder met de ${open.soort === 'instap' ? 'instaptoets' : 'wiskundecheck'}</h2><p>Je bent bij vraag ${open.i + 1} van ${open.ids.length}.</p><button class="knop" data-doe="verder">Verder</button></section>`);
   if (!klaar && open?.soort !== 'instap') blok.push(`<section class="kaartje hoofd"><h2>Instaptoets</h2><p>30 vragen, verdeeld zoals de echte toets. Reken op ongeveer 75 minuten. Je kunt tussendoor stoppen.</p><p>Leg klaar: een niet-grafische rekenmachine, pen en papier. Het formuleoverzicht zit in de app.</p><button class="knop" data-doe="instap">Start de instaptoets</button></section>`);
   blok.push(`<section class="kaartje${klaar ? ' hoofd' : ''}"><h2>Oefenen</h2><p>${her ? `${her} ${her === 1 ? 'herhaling staat' : 'herhalingen staan'} klaar, aangevuld met nieuwe vragen.` : 'Nieuwe vragen, onderwerpen door elkaar.'} Kies hoeveel tijd je hebt.</p><div class="knoppen drie">${[10, 25, 60].map((m) => `<button class="knop${klaar ? '' : ' tweede'}" data-doe="oefen" data-min="${m}">${m} min</button>`).join('')}</div></section>`);
   blok.push(`<section class="kaartje"><h2>Leren</h2>${les ? `<p>Volgende les: <b>${veilig(les.titel)}</b></p><button class="knop tweede" data-doe="les" data-id="${les.id}">Open de les</button>` : '<p>Je hebt van elke les minstens de helft van de vragen gemaakt.</p>'}<button class="regel" data-doe="lessen">Alle lessen</button></section>`);
   if (!wisk && open?.soort !== 'wiskunde') blok.push(`<section class="kaartje"><h2>Wiskundecheck</h2><p>10 korte vragen over het rekenwerk dat je nodig hebt. Ongeveer 15 minuten, los van de instaptoets.</p><button class="knop tweede" data-doe="wiskunde">Start de wiskundecheck</button></section>`);
+  if (!loopt) blok.push(proef.kaartje());
   if (klaar) {
     const w = stand.plan().weken[0];
-    blok.push(`<section class="kaartje"><h2>In je plan: week van ${w ? kort(w.m) : 'nu'}</h2>${weekDelen(w)}<p class="klein">Lessen en oefenvragen zijn er nu voor alle zes domeinen. De proeftoetsen volgen.</p></section>`);
+    blok.push(`<section class="kaartje"><h2>In je plan: week van ${w ? kort(w.m) : 'nu'}</h2>${weekDelen(w)}<p class="klein">Bewaar de proeftoetsen tot je de meeste onderwerpen hebt geoefend.</p></section>`);
     blok.push(`<section class="kaartje"><h2>Uitslagen</h2><button class="regel" data-doe="uitslag" data-soort="instap">Instaptoets bekijken</button>${wisk ? '<button class="regel" data-doe="uitslag" data-soort="wiskunde">Wiskundecheck bekijken</button>' : ''}</section>`);
   } else if (wisk) blok.push('<section class="kaartje"><h2>Uitslagen</h2><button class="regel" data-doe="uitslag" data-soort="wiskunde">Wiskundecheck bekijken</button></section>');
   toon(`<h1>LKT Natuurkunde</h1>${blok.join('')}`, boven);
@@ -96,11 +100,12 @@ function plan(boven) {
 const formule = ([naam, f, uitleg, p]) => `<div class="formule"><b>${veilig(naam)}</b><div class="f">${wis(`$${f}$`)}</div><small>${veilig(uitleg)}</small><small class="bron">${p ? `Formuleboekje p. ${p}` : '<strong>Zelf kennen:</strong> staat niet als formule in het boekje'}</small></div>`;
 function formuleLijst(z) {
   const q = z.trim().toLowerCase(), past = (x) => !q || [x[0], x[2], SUBS.find((s) => s.id === x[4]).naam].join(' ').toLowerCase().includes(q) || (q === 'zelf kennen' && !x[3]);
-  const h = DOMEINEN.map((d) => { const f = FORMULES.filter((x) => x[4][0] === d.id && past(x)); return f.length ? `<h2>${d.naam}</h2>${f.map(formule).join('')}` : ''; }).join('');
+  const mag = (x) => !proef.actief() || x[3]; // in een proeftoets alleen wat in het boekje staat
+  const h = DOMEINEN.map((d) => { const f = FORMULES.filter((x) => x[4][0] === d.id && mag(x) && past(x)); return f.length ? `<h2>${d.naam}</h2>${f.map(formule).join('')}` : ''; }).join('');
   return h || '<p>Niets gevonden. Zoek op een naam, zoals "arbeid" of "lens".</p>';
 }
 const formuleHtml = () => `<p>Eigen overzicht met de paginanummers van het officiële boekje. Op de toets krijg je <a href="${FB}" target="_blank" rel="noopener">het origineel (pdf)</a>, dus oefen ook daarmee.</p>
-  <label>Zoeken<input type="search" class="zoek" value="${veilig(zoek)}" placeholder="bijvoorbeeld arbeid"></label><button class="klein-knop" data-doe="zelf">Alleen wat je zelf moet kennen</button><div class="lijst">${formuleLijst(zoek)}</div>`;
+  <label>Zoeken<input type="search" class="zoek" value="${veilig(zoek)}" placeholder="bijvoorbeeld arbeid"></label>${proef.actief() ? '' : '<button class="klein-knop" data-doe="zelf">Alleen wat je zelf moet kennen</button>'}<div class="lijst">${formuleLijst(zoek)}</div>`;
 function formules(boven) { toon(`<h1>Formules</h1>${formuleHtml()}`, boven); }
 
 /* ---------- meer ---------- */
@@ -138,7 +143,7 @@ function start() { sessie.keuze = null; sessie.na = null; sessie.sinds = Date.no
 const huidig = () => stand.VRAGEN.get(sessie.ids[sessie.i]);
 // Tijd per vraag; de klok staat stil als de app niet in beeld is.
 const pauze = () => { if (sessie?.sinds) { sessie.t += Date.now() - sessie.sinds; sessie.sinds = null; bewaarSessie(); } };
-document.addEventListener('visibilitychange', () => { if (document.hidden) pauze(); else { if (sessie && !sessie.na) sessie.sinds = Date.now(); sync.sync().catch(() => {}); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauze(); else { if (sessie && !sessie.na) sessie.sinds = Date.now(); if (!sessie && !proef.actief() && proef.lopend() && !proef.opTijd() && tab === 'vandaag' && !venster.open && !scherm.querySelector('#fouten')) teken(false); sync.sync().catch(() => {}); } });
 
 function tekenVraag(boven = true) {
   const v = huidig(), n = sessie.ids.length, na = sessie.na;
@@ -173,7 +178,7 @@ async function volgende() {
   menu(); uitslag(s);
 }
 function stop() { if (!sessie) return; pauze(); melding(sessie.soort === 'oefen' ? 'Gestopt. Je antwoorden zijn bewaard.' : 'Bewaard. Je kunt later verder.'); sessie = null; if (venster.open) venster.close(); teken(); }
-addEventListener('popstate', () => { if (sessie) stop(); });
+addEventListener('popstate', () => { if (proef.actief()) { if (venster.open) venster.close(); proef.pauze(); } else if (sessie) stop(); });
 
 function klaarMet(res) {
   const goed = res.filter((x) => x.w.g).length, zf = res.filter((x) => !x.w.g && x.w.z === 3).length, mis = res.filter((x) => !x.w.g);
@@ -207,6 +212,9 @@ const DOE = {
   wisk: (b) => begin('oefen', stand.onderwerp([b.dataset.id]), WISKUNDE[b.dataset.id.slice(1) - 1]),
   kies: (b) => { sessie.keuze = Number(b.dataset.o); tekenVraag(false); $(`[data-o="${b.dataset.o}"]`).focus({ preventScroll: true }); },
   zeker: (b) => antwoord(Number(b.dataset.z)), volgende, stop: () => history.back(),
+  pinfo: (b) => proef.info(Number(b.dataset.nr)), pbegin: (b) => { if (proef.lopend()) return melding('Er is al een proeftoets bezig.'); venster.close(); proef.begin(Number(b.dataset.nr)); }, pverder: () => proef.verder(), pweg: () => proef.wegVraag(), pwegja: () => { proef.weg(); venster.close(); melding('De toets is weggegooid.'); teken(); },
+  ppauze: () => history.back(), pkies: (b) => proef.kies(Number(b.dataset.o)), pmark: () => proef.markeer(), pstap: (b) => proef.stap(Number(b.dataset.d)), pga: (b) => { venster.close(); proef.ga(Number(b.dataset.i)); },
+  poverzicht: () => proef.overzicht(), plever: () => proef.inleveren(), puitslag: (b) => { venster.close(); proef.uitslag(b.dataset.id); }, psoort: (b) => proef.kiesSoort(b),
   sub: (b) => subVenster(b.dataset.id), sluit: () => venster.close(), formulevenster: () => open('Formules', formuleHtml()),
   naar: (b) => { tab = b.dataset.naar; teken(); }, uitslag: (b) => uitslag(b.dataset.soort),
   rust: async (b) => { await opslag.voegToe('rust', b.dataset.week, !!b.dataset.aan); plan(false); }, heel: () => { plan.alles = true; plan(false); },
@@ -228,15 +236,19 @@ document.addEventListener('submit', async (e) => {
   if (f.id === 'login') { const k = $('button', f); k.disabled = true; $('.fout', f).textContent = ''; try { await sync.inloggen(f.mail.value.trim(), f.ww.value); await sync.sync(); melding('Ingelogd en bijgewerkt.'); teken(); } catch (err) { if (sync.ingelogd()) { melding(err.message); teken(); } else { $('.fout', f).textContent = err.message; k.disabled = false; } } }
 });
 document.addEventListener('keydown', (e) => {
-  if (!sessie || venster.open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!(sessie || proef.actief()) || venster.open || e.ctrlKey || e.metaKey || e.altKey) return;
   const i = 'abcd'.indexOf(e.key.toLowerCase()); const o = i >= 0 && scherm.querySelectorAll('.optie')[i]; if (o && !o.disabled) o.click();
 });
 document.addEventListener('gewijzigd', sync.straks);
-document.addEventListener('binnen', () => { if (!sessie && !venster.open && !scherm.contains(document.activeElement)) teken(false); });
+document.addEventListener('binnen', () => { if (!sessie && !proef.actief() && !scherm.querySelector('#fouten') && !venster.open && !scherm.contains(document.activeElement)) teken(false); });
 addEventListener('online', () => sync.sync().catch(() => {}));
 
+// Na inleveren: venster dicht en de extra stap in de geschiedenis weg.
+proef.koppel({ toon, open, melding, teken, volgorde, uitleg, lesRegel, magNu: () => !sessie, leegZoek: () => { zoek = ''; }, klaar: () => { if (venster.open) venster.close(); if (history.state?.sessie) history.back(); menu(); } });
 if (!await opslag.start()) melding('Deze browser kan niets bewaren. Je voortgang gaat verloren als je sluit.');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (history.state?.sessie) history.replaceState(null, '');
+history.scrollRestoration = 'manual';
 teken();
+proef.opTijd();
 sync.sync().catch(() => {});

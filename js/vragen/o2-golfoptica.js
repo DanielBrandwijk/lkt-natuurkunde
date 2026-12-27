@@ -56,7 +56,7 @@ B 19
 
 #s07 5.2.2 i
 V Evenwijdig licht valt op een spleet die smaller is dan de golflengte. Wat voorspelt het beginsel van Huygens achter de spleet?
-= het licht spreidt zich naar alle kanten uit, bijna alsof de spleet zelf een kleine bron is
+= het licht spreidt zich naar alle kanten uit
 x het licht gaat rechtdoor als een smalle straal | Dat klopt alleen bij een opening die veel groter is dan de golflengte.
 x het licht komt samen in een brandpunt | Een spleet werkt niet als een lens.
 x er komen twee stralen, één langs elke rand | In een heel smalle spleet zijn er geen aparte randen meer waar te nemen. Het patroon is één brede golf.
@@ -99,7 +99,7 @@ B 19
 
 #s12 5.2.4 i
 V Twee gewone lampen van dezelfde kleur schijnen op een scherm. Waarom zie je geen interferentiepatroon?
-= het faseverschil tussen de lampen verandert voortdurend en willekeurig
+= het faseverschil tussen de lampen verandert steeds
 x licht van lampen bestaat niet uit golven | Al het licht heeft golfeigenschappen.
 x de golflengte van zichtbaar licht is te groot | De golflengte is juist heel klein. Met de juiste opstelling zie je wel interferentie.
 x interferentie bestaat alleen bij laserlicht | Ook met een gewone lamp lukt het, als het licht van één bron eerst wordt gesplitst.
@@ -108,7 +108,7 @@ B 0
 
 #s13 5.2.4 i
 V Young gebruikte bij zijn dubbele spleet één kleine lichtbron. Waarom werken de twee spleten dan als coherente bronnen?
-= het licht in beide spleten komt uit dezelfde golf, zodat hun faseverschil constant blijft
+= het licht in beide spleten komt uit dezelfde golf
 x elke spleet maakt zijn eigen nieuwe licht | Een spleet maakt geen licht. Hij laat alleen een deel van de golf door.
 x de spleten maken het licht feller | Coherentie gaat over de fase, niet over de felheid.
 x het licht uit de spleten heeft geen fase meer | Zonder vaste fase zou er juist geen interferentie zijn.
@@ -117,7 +117,7 @@ B 0
 
 #s14 5.2.4 k
 V Wanneer noem je twee lichtbronnen coherent?
-= als ze dezelfde frequentie en een constant faseverschil hebben
+= als ze een constant faseverschil hebben
 x als ze dezelfde amplitude hebben | Bij gelijke amplitude is de uitdoving volledig, maar voor coherentie is dat niet nodig.
 x als ze altijd precies in fase zijn | Een vast faseverschil dat niet nul is, mag ook.
 x als ze even ver van het scherm staan | De afstand bepaalt waar maxima en minima liggen, niet of de bronnen coherent zijn.
@@ -186,8 +186,8 @@ B 19
 
 #s22 5.2.6 i
 V Een zeepvlies wordt bovenaan zo dun dat de dikte veel kleiner is dan de golflengte van licht. In teruggekaatst licht ziet dat deel er zwart uit. Waarom?
-= maar één van de twee teruggekaatste golven heeft een fasesprong, dus ze doven elkaar uit
-x de laag is te dun om licht terug te kaatsen | Beide oppervlakken kaatsen licht terug, maar die golven heffen elkaar op.
+= maar één van de twee teruggekaatste golven heeft een fasesprong
+x elk oppervlak van zo'n dun vlies kaatst zelf geen licht meer terug | Beide oppervlakken kaatsen licht terug, maar die golven heffen elkaar op.
 x het vlies neemt al het licht op | Een vlies van water neemt bijna geen licht op. Het licht gaat erdoorheen.
 x beide teruggekaatste golven hebben een fasesprong | Dan zouden ze in fase zijn en elkaar versterken.
 U Aan de voorkant kaatst het licht terug op een hogere n: een fasesprong van een halve periode. Aan de achterkant niet. Het weglengteverschil is bijna nul, dus ze zijn in tegenfase.
@@ -274,7 +274,7 @@ B 0
 
 #z18 W9 i
 V Een gas zet uit van $V_1$ naar $V_2$ terwijl de druk verandert. Wat stelt de integraal $\int_{V_1}^{V_2}p dV$ voor?
-= de arbeid door het gas: de oppervlakte onder de grafiek in het (p,V)-diagram
+= de arbeid die het gas bij het uitzetten verricht
 x de helling van de grafiek in het (p,V)-diagram | De helling vind je met de afgeleide.
 x de gemiddelde druk tijdens het uitzetten | De gemiddelde druk is de integraal gedeeld door de volumeverandering.
 x de warmte die het gas opneemt | Warmte is alleen gelijk aan de arbeid als de inwendige energie niet verandert.

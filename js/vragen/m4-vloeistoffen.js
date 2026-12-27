@@ -107,7 +107,7 @@ B 9
 
 #d13 1.4.2 i
 V Je verwarmt de lucht in een heteluchtballon die onderaan open is. Wat gebeurt er met de dichtheid van de lucht in de ballon?
-= die wordt kleiner, want er stroomt lucht uit terwijl het volume gelijk blijft
+= die wordt kleiner, want er stroomt lucht uit
 x die wordt groter, want de moleculen bewegen sneller | Sneller bewegende moleculen zitten juist verder uit elkaar.
 x die blijft gelijk, want lucht blijft lucht | Bij gassen hangt de dichtheid sterk af van temperatuur en druk.
 U De lucht zet uit. Er blijft minder massa in hetzelfde volume over. Daardoor is de opwaartse kracht groter dan de totale zwaartekracht.
@@ -133,7 +133,7 @@ B 9
 
 #d16 1.4.3 i
 V Een onderzeeër drijft en laat water in zijn tanks lopen om te duiken. Waarom zinkt hij dan?
-= zijn massa wordt groter, zodat zijn gemiddelde dichtheid groter wordt dan die van water
+= zijn massa neemt toe, dus zijn gemiddelde dichtheid wordt groter
 x zijn volume wordt kleiner, zodat de opwaartse kracht kleiner wordt | De buitenkant houdt hetzelfde volume.
 x de opwaartse kracht verdwijnt onder water | Onder water is de opwaartse kracht juist maximaal.
 U Is hij volledig ondergedompeld, dan blijft de opwaartse kracht gelijk. De zwaartekracht wordt groter door het extra water.
@@ -141,8 +141,8 @@ B 9
 
 #d17 1.4.3 i
 V Een massief stuk staal zinkt, maar een stalen schip drijft. Wat is de verklaring?
-= de gemiddelde dichtheid van het schip met lucht erin is kleiner dan die van water
-x het staal van een schip heeft een kleinere dichtheid | Het is hetzelfde materiaal met dezelfde dichtheid.
+= het schip met lucht erin heeft een kleinere gemiddelde dichtheid dan water
+x het staal van een schip is lichter gemaakt en heeft een kleinere dichtheid | Het is hetzelfde materiaal met dezelfde dichtheid.
 x een groot voorwerp drijft altijd beter | De grootte maakt niet uit, het gaat om de dichtheid.
 x de zwaartekracht op een schip in water is kleiner | De zwaartekracht verandert niet door het water.
 U Door de holle vorm verplaatst het schip veel water. De opwaartse kracht kan dan de hele zwaartekracht dragen.
@@ -303,9 +303,9 @@ B 9
 
 #d36 1.4.6 i
 V Een hydraulische krik maakt je kracht 20 keer zo groot. Wat betaal je daarvoor, als er geen verliezen zijn?
-= je moet de kleine zuiger 20 keer zo ver bewegen als de last omhoog gaat
+= je moet de kleine zuiger 20 keer zo ver bewegen als de last
 x je moet 20 keer zoveel arbeid verrichten | De arbeid is aan beide kanten gelijk.
-x niets, de extra kracht komt uit de vloeistof | De vloeistof geeft de energie alleen door.
+x niets, de extra kracht en energie komen uit de vloeistof | De vloeistof geeft de energie alleen door.
 U De arbeid blijft gelijk: 20 keer zoveel kracht over een 20 keer zo korte weg.
 B 9
 

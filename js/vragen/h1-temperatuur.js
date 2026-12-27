@@ -72,7 +72,7 @@ B 0
 
 #u09 2.1.2 i p2
 V Een infraroodthermometer wijst bij een glimmende metalen pan met kokend water maar 45 °C aan. Hoe komt dat?
-= de pan heeft een kleine emissiviteit en zendt minder straling uit dan de meter verwacht
+= de pan heeft een kleine emissiviteit en zendt weinig straling uit
 x de buitenkant van een metalen pan met kokend water is maar 45 °C | Metaal geleidt goed. De buitenkant is bijna net zo warm als het water.
 x metaal zendt geen warmtestraling uit | Elk voorwerp boven 0 K straalt. Glimmend metaal doet dat ook, maar zwak.
 x de meter meet alleen de temperatuur van de lucht | De meter vangt straling van het oppervlak op, niet van de lucht ertussen.
@@ -125,7 +125,7 @@ B 9
 V Wat gebeurt er met de deeltjes van een stof als de temperatuur naar het absolute nulpunt gaat?
 = hun bewegingsenergie nadert de kleinst mogelijke waarde
 x hun massa nadert nul | De massa van deeltjes verandert niet door afkoelen.
-x hun bewegingsenergie wordt negatief | Kinetische energie kan niet negatief zijn.
+x hun bewegingsenergie wordt eerst nul en daarna negatief | Kinetische energie kan niet negatief zijn.
 x ze worden zelf steeds kleiner | Niet de deeltjes krimpen. Meestal komen ze alleen dichter bij elkaar.
 U Temperatuur hangt samen met de beweging van de deeltjes. Minder dan de kleinste waarde kan niet, dus er is een laagste temperatuur: 0 K of −273,15 °C.
 B 2
@@ -141,7 +141,7 @@ B 0
 
 #u17 2.1.4 i
 V Waarom vind je het absolute nulpunt met een gasthermometer alleen door de grafiek door te trekken?
-= elk echt gas wordt vloeibaar of vast voordat 0 K is bereikt
+= elk echt gas wordt al eerder vloeibaar of vast
 x de druk van een gas is onder 0 °C altijd nul | Ook onder 0 °C heeft een gas druk. Die daalt gelijkmatig.
 x de druk van een gas wordt onder 0 °C negatief | De druk wordt pas bij 0 K nul en wordt niet negatief.
 x een manometer werkt alleen boven 0 °C | De beperking zit in het gas, niet in de manometer.
@@ -159,7 +159,7 @@ B 10
 
 #u19 2.2.1 i
 V Wat is het verschil tussen verdampen en koken?
-= verdampen gebeurt aan het oppervlak bij elke temperatuur, koken in de hele vloeistof bij het kookpunt
+= verdampen kan bij elke temperatuur, koken alleen bij het kookpunt
 x verdampen gebeurt alleen boven 100 °C, koken alleen bij 100 °C | Een plas droogt ook op bij 10 °C.
 x bij verdampen is geen energie nodig, bij koken wel | Voor beide is verdampingswarmte nodig. Bij verdampen komt die vaak uit de omgeving.
 x bij verdampen ontstaat damp, bij koken ontstaat lucht | De bellen in kokend water bestaan uit waterdamp.
@@ -243,8 +243,8 @@ B 0
 
 #u28 2.2.3 i
 V Een vloeistof stolt in een koude ruimte. De temperatuur blijft een tijd gelijk, terwijl de stof wel warmte afstaat. Hoe kan dat?
-= bij het vormen van de vaste stof komt energie vrij die het warmteverlies aanvult
-x de ruimte geeft evenveel warmte terug aan de stof | De ruimte is kouder. Er gaat netto warmte van de stof naar de ruimte.
+= bij het stollen komt energie vrij die het warmteverlies aanvult
+x de ruimte geeft evenveel warmte terug als de stof eraan afstaat | De ruimte is kouder. Er gaat netto warmte van de stof naar de ruimte.
 x de deeltjes gaan tijdens het stollen sneller bewegen | Dan zou de temperatuur stijgen. De gemiddelde kinetische energie blijft gelijk.
 x de thermometer reageert te langzaam | Het vlakke stuk is echt. Het komt terug bij elke zuivere stof.
 U Bij stollen wordt de potentiële energie van de deeltjes kleiner. Die energie komt vrij als stollingswarmte. Pas als alles vast is, daalt de temperatuur weer.
@@ -288,7 +288,7 @@ B 9 en 10
 
 #u33 2.2.4 i
 V Waarom koel je af als zweet op je huid verdampt?
-= het verdampen kost warmte en die komt vooral uit je huid
+= het verdampen onttrekt warmte aan je huid
 x zweet is altijd kouder dan de lucht | Zweet heeft ongeveer de temperatuur van je huid. Het verdampen zorgt voor de koeling.
 x bij verdampen komt warmte vrij die wegwaait | Bij verdampen wordt juist warmte opgenomen. Warmte komt vrij bij condenseren.
 x water is een slechte warmtegeleider | Dat verklaart niet waarom het verdwijnen van water verkoeling geeft.
@@ -306,8 +306,8 @@ B 0
 
 #u35 2.2.5 i
 V De kritische temperatuur van zuurstof is 155 K. Wat betekent dat?
-= boven 155 K kun je zuurstof niet vloeibaar maken door alleen samen te persen
-x bij 155 K stolt zuurstof bij elke druk | De kritische temperatuur gaat over het verschil tussen vloeistof en gas, niet over stollen.
+= boven 155 K kun je zuurstof niet door samenpersen vloeibaar maken
+x bij 155 K gaat zuurstof bij elke druk over van vloeibaar naar vast | De kritische temperatuur gaat over het verschil tussen vloeistof en gas, niet over stollen.
 x onder 155 K is zuurstof altijd vloeibaar | Bij een lage druk kan zuurstof ook onder 155 K een gas zijn.
 x bij 155 K kookt zuurstof bij standaarddruk | Het kookpunt bij standaarddruk ligt lager, bij 90 K.
 U Boven de kritische temperatuur bestaat er geen grens meer tussen vloeistof en gas. Voor vloeibare zuurstof moet je dus altijd eerst koelen.

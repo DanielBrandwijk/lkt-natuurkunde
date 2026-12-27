@@ -358,7 +358,7 @@ B 5
 
 #c41 1.3.6 i
 V Een biljartbal botst volkomen elastisch en recht op een even zware, stilstaande bal. Wat gebeurt er? Verwaarloos draaiing en wrijving.
-= de eerste bal stopt en de tweede gaat verder met dezelfde snelheid
+= de eerste bal stopt en de tweede neemt zijn snelheid over
 x beide ballen gaan verder met de halve snelheid | Dan blijft de impuls behouden, maar gaat de helft van de kinetische energie verloren.
 x de eerste bal kaatst terug met dezelfde snelheid | Dan is de impuls niet behouden, tenzij de tweede bal beweegt met de dubbele snelheid. Dat past niet bij de energie.
 U Alleen "snelheden ruilen" voldoet aan zowel impulsbehoud als behoud van kinetische energie.

@@ -103,3 +103,10 @@ dialog::backdrop { background: rgb(0 0 0 / .5); }
 dialog > .kopbalk { position: sticky; top: 0; background: var(--grond); padding: .8rem 0; border-bottom: 1px solid var(--rand); margin-bottom: 1rem; z-index: 1; }
 #melding { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 92vw; background: #2C2C2A; color: #fff; padding: .7rem 1rem; border-radius: 10px; visibility: hidden; opacity: 0; z-index: 3; }
 #melding.aan { visibility: visible; opacity: 1; }
+
+.nummers { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.nummers button { width: 48px; height: 48px; border: 2px solid var(--zacht); border-radius: 10px; background: var(--vlak); color: var(--inkt); font-weight: 600; }
+.nummers .vol { background: var(--knop); border-color: var(--knop); color: var(--knop-t); }
+.nummers [aria-current] { outline: 3px solid var(--blauw); outline-offset: 2px; } .nummers sup { font-size: .75em; }
+.klein-knop[aria-pressed=true] { background: var(--mint); border: 2px solid var(--diep); }
+#klok { font-weight: 600; font-variant-numeric: tabular-nums; } .blok { display: block; }

@@ -11,7 +11,7 @@ B 0
 
 #p02 6.1.1 k
 V Hoe ziet een atoom eruit volgens Rutherford?
-= een kleine, zware, positieve kern met elektronen eromheen op relatief grote afstand
+= een kleine, zware, positieve kern met elektronen eromheen
 x een positieve bol waarin de elektronen verspreid zitten | Dit is het model van Thomson.
 x een kern met elektronen in banen met vaste energieën | De vaste energieën kwamen pas met het model van Bohr.
 U De kern is ongeveer 10 000 tot 100 000 keer zo klein als het atoom, maar bevat bijna alle massa.
@@ -19,7 +19,7 @@ B 0
 
 #p03 6.1.1 i
 V Waarom kan het model van Rutherford het lijnenspectrum van waterstof niet verklaren?
-= elke baanstraal is toegestaan, zodat je een doorlopend spectrum zou verwachten
+= elke baan is toegestaan, dus zou je een doorlopend spectrum zien
 x het model bevat geen elektronen die licht kunnen uitzenden | Het model bevat wel elektronen om de kern.
 x het model heeft een positieve kern, die geen licht doorlaat | De lading van de kern houdt geen licht tegen.
 U Scherpe lijnen vragen om vaste energieniveaus. Die voerde Bohr in.
@@ -43,7 +43,7 @@ B 0
 
 #p06 6.1.2 i
 V Welke uitkomst zou je bij de goudfolieproef verwachten als het model van Thomson klopte?
-= alle alfadeeltjes gaan bijna rechtdoor, met hooguit een kleine afbuiging
+= alle alfadeeltjes gaan bijna rechtdoor
 x een deel van de alfadeeltjes kaatst recht terug | Dat werd juist wel gevonden en paste niet bij Thomson.
 x alle alfadeeltjes kaatsen terug | Een uitgesmeerde positieve lading geeft daarvoor veel te weinig kracht.
 U Rutherford vergeleek zijn resultaat met een granaat die terugkaatst van een vel papier.
@@ -75,7 +75,7 @@ B 21
 
 #p10 6.1.3 i p1
 V Hoe loste Bohr het probleem op dat een rondcirkelend elektron energie zou uitstralen?
-= hij nam aan dat het elektron in bepaalde banen niet straalt, en alleen bij een sprong tussen banen
+= hij nam aan dat het elektron in bepaalde banen niet straalt, alleen bij een sprong
 x hij nam aan dat het elektron stilstaat op een vaste afstand van de kern | Een stilstaand elektron zou door de kern worden aangetrokken en vallen.
 x hij nam aan dat het elektron geen lading heeft zolang het in het atoom zit | De aantrekking tussen de ladingen houdt het elektron juist in zijn baan.
 x hij nam aan dat de uitgestraalde energie steeds door de kern wordt aangevuld | De kern levert geen energie aan de elektronen in een stabiel atoom.
@@ -275,8 +275,8 @@ B 0
 
 #r04 6.3.1 i p1
 V Hoe verklaart Planck dat een heet voorwerp bij heel korte golflengten bijna niets uitstraalt?
-= de energie komt in kwanta hf, en zo'n groot kwantum is bij die temperatuur zelden beschikbaar
-x licht met een korte golflengte gaat langzamer en komt later vrij | In vacuüm gaat alle straling even snel.
+= energie komt in kwanta hf, en zulke grote kwanta zijn dan zelden beschikbaar
+x licht met een korte golflengte gaat langzamer en komt daardoor pas later vrij | In vacuüm gaat alle straling even snel.
 x licht met een korte golflengte wordt door de lucht opgenomen | De kromme beschrijft wat het voorwerp zelf uitzendt.
 x de kwanta hebben bij korte golflengten bijna geen energie | Bij korte golflengten is de frequentie hoog en het kwantum juist groot.
 U $E=hf$. Is $hf$ veel groter dan de gemiddelde warmte-energie, dan komt uitzending vrijwel niet voor.
@@ -300,7 +300,7 @@ B 2
 
 #r07 6.3.2 i
 V Je ziet twee sterren: een rode en een blauwachtige. Welke heeft het heetste oppervlak?
-= de blauwachtige, want de top van de straling ligt bij een kortere golflengte
+= de blauwachtige, want de top ligt bij een kortere golflengte
 x de rode, want rood is de kleur van warmte | Op een kraan staat rood voor warm. Bij straling hoort rood juist bij de laagste temperatuur.
 x dat kun je niet weten zonder de grootte van de sterren | De grootte bepaalt het totale vermogen, niet de kleur.
 U Volgens Wien geldt $\lambda_{max}T$ = constant. Kortere golflengte betekent hogere temperatuur.
@@ -375,7 +375,7 @@ B 20
 
 #r16 6.3.5 i
 V Je stuurt elektronen één voor één door een dubbele spleet. Na heel veel elektronen ontstaat er een streepjespatroon. Wat laat dat zien?
-= elk elektron gedraagt zich onderweg als een golf en komt aan als een deeltje
+= elk elektron gedraagt zich onderweg als een golf
 x de elektronen botsen onderweg op elkaar | Er is steeds maar één elektron onderweg.
 x elk elektron splitst zich in twee halve elektronen | Er wordt altijd een heel elektron gemeten, op één plek.
 U Eén elektron geeft één stip. De golf bepaalt de kans op elke plek.
@@ -433,7 +433,7 @@ B 20
 
 #r23 6.3.7 k
 V Wat zegt de onbepaaldheidsrelatie van Heisenberg over plaats en impuls?
-= hoe nauwkeuriger de plaats vastligt, hoe minder nauwkeurig de impuls in dezelfde richting vastligt
+= hoe nauwkeuriger de plaats vastligt, hoe minder nauwkeurig de impuls
 x plaats en impuls zijn allebei nooit te meten | Elk van beide kun je op zich wel nauwkeurig meten. Het gaat om de combinatie.
 x plaats en impuls zijn alleen met betere apparatuur samen precies te meten | De grens volgt uit het golfkarakter van deeltjes en niet uit de apparatuur.
 U $\Delta p\Delta y\geq\frac{h}{4\pi}$. Een smalle golfgroep bestaat uit veel verschillende golflengten.

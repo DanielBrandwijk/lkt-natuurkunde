@@ -21,7 +21,7 @@ B 0
 
 #v03 2.3.1 i
 V Je pompt snel een fietsband op. De pomp wordt van binnen warm, terwijl er geen warmtebron is. Hoe komt dat?
-= je verricht arbeid op de lucht, waardoor de inwendige energie toeneemt
+= je verricht arbeid op de lucht in de pomp
 x de lucht neemt warmte op uit de koudere omgeving | Warmte gaat vanzelf van warm naar koud, niet andersom.
 x lucht wordt altijd warmer als je hem verplaatst | Verplaatsen alleen is niet genoeg. Het samenpersen kost arbeid.
 x er ontstaat energie uit de druk | Energie ontstaat niet. Ze komt uit je spieren.
@@ -98,7 +98,7 @@ B 0
 
 #v12 2.3.4 i
 V Een radiator verwarmt een kamer. Hoe komt de meeste warmte bij de rest van de lucht in de kamer?
-= door stroming: warme lucht stijgt op en koude lucht stroomt toe
+= door stroming, want warme lucht stijgt op
 x door geleiding door de lucht | Lucht is een slechte geleider. Geleiding speelt alleen dicht bij de radiator een rol.
 x door straling die de lucht direct opwarmt | Een radiator straalt wel, maar lucht neemt daar weinig van op. Straling verwarmt vooral muren en mensen.
 U Warme lucht heeft een kleinere dichtheid en stijgt op. Zo ontstaat een rondgaande stroming door de kamer.
@@ -228,7 +228,7 @@ B 10
 #v27 2.3.4 i p2
 V Na een heldere, windstille nacht ligt er ijs op het dak van een auto. De luchttemperatuur is niet onder 2 °C geweest. Hoe kan dat?
 = het dak straalt meer warmte uit naar de koude hemel dan het terugkrijgt
-x het dak geleidt zijn warmte naar de koudere lucht | De lucht was 2 °C. Door geleiding wordt het dak niet kouder dan de lucht.
+x het dak geleidt zijn warmte naar de lucht, die kouder is dan het dak | De lucht was 2 °C. Door geleiding wordt het dak niet kouder dan de lucht.
 x metaal koelt altijd verder af dan de omgeving | In een gesloten ruimte krijgt metaal gewoon de temperatuur van de omgeving.
 x stromende lucht heeft het dak onder 0 °C gekoeld | Lucht van 2 °C kan een droog dak niet onder 2 °C brengen. Bovendien was het windstil.
 U Een heldere hemel straalt weinig terug. Bij bewolking straalt de onderkant van de wolken wel terug, en dan vriest het veel minder snel aan de grond.

@@ -297,7 +297,7 @@ B 4
 #b35 1.2.6 i
 V Een karretje rijdt naar rechts. De resulterende kracht op het karretje wijst naar links en is constant. Wat doet het karretje?
 = het remt af, staat even stil en gaat daarna versneld naar links
-x het rijdt met constante snelheid naar links | Een constante resulterende kracht geeft een constante versnelling, geen constante snelheid.
+x het rijdt vanaf dat moment met constante snelheid naar links | Een constante resulterende kracht geeft een constante versnelling, geen constante snelheid.
 x het gaat direct naar links bewegen | De snelheid kan niet in één keer omslaan. Eerst moet het karretje afremmen.
 x het remt af en blijft daarna stilstaan | De kracht werkt nog steeds als het karretje stilstaat.
 U De versnelling wijst steeds naar links. Eerst neemt de snelheid naar rechts af, daarna groeit de snelheid naar links.
@@ -402,7 +402,7 @@ B 4
 
 #b47 1.2.8 i
 V Een bus remt plotseling. Een staande passagier zonder houvast valt naar voren. Wat is de verklaring?
-= zijn lichaam behoudt zijn snelheid, terwijl de bus langzamer gaat
+= zijn lichaam behoudt zijn snelheid, de bus niet
 x er werkt een kracht naar voren op zijn lichaam | Niets duwt hem naar voren. Het lijkt alleen zo vanuit de bus.
 x de remkracht van de bus duwt hem naar voren | De remkracht wijst juist naar achteren en werkt op de bus.
 U Eerste wet van Newton: zonder resulterende kracht houdt een voorwerp dezelfde snelheid. Alleen zijn voeten worden door de vloer afgeremd.
@@ -599,10 +599,10 @@ B 4
 
 #b70 1.2.12 i
 V Een auto rijdt met constante snelheid door een vlakke bocht. Welke kracht zorgt voor de middelpuntzoekende kracht?
-= de zijwaartse wrijvingskracht van de weg op de banden
+= de zijwaartse wrijving van de weg
 x de motorkracht | Die werkt langs de bewegingsrichting.
-x de centrifugaalkracht | Die voel je alleen in het meedraaiende stelsel. Gezien vanaf de weg bestaat die niet.
-x de normaalkracht | Die staat in een vlakke bocht recht omhoog.
+x de centrifugaalkracht op de auto | Die voel je alleen in het meedraaiende stelsel. Gezien vanaf de weg bestaat die niet.
+x de normaalkracht van de weg | Die staat in een vlakke bocht recht omhoog.
 U De middelpuntzoekende kracht is geen aparte kracht, maar de resultante. Bij gladheid is de wrijving te klein en ga je rechtdoor.
 B 4
 

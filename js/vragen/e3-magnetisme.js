@@ -43,7 +43,7 @@ B 0
 
 #g06 4.5.2 i
 V Aan een sterke magneet hangt een ketting van paperclips. Je haalt de bovenste paperclip van de magneet los. Waarom valt de ketting vrij snel uit elkaar?
-= de paperclips waren door influentie tijdelijk magnetisch en verliezen dat grotendeels
+= de paperclips waren maar tijdelijk magnetisch, door influentie
 x de paperclips stoten elkaar nu af | Zonder magneet is er vrijwel geen magnetisme meer, dus ook geen afstoting.
 x de magneet heeft zijn kracht aan de paperclips afgegeven | Een magneet raakt niets kwijt bij influentie.
 U Zacht ijzer is makkelijk te magnetiseren en verliest het ook weer makkelijk. Staal houdt meer magnetisme vast.
@@ -94,17 +94,17 @@ B 0
 
 #g12 4.5.4 i
 V Waarom maak je de kern van een elektromagneet voor een schroothijskraan van zacht ijzer en niet van hard magneetstaal?
-= zacht ijzer verliest zijn magnetisme vrijwel direct als de stroom uitgaat
-x zacht ijzer blijft magnetisch als de stroom uitgaat | Dat is juist de eigenschap van hard magneetstaal. Het schroot zou dan blijven hangen.
+= zacht ijzer verliest zijn magnetisme vrijwel direct zonder stroom
+x zacht ijzer blijft nog lang magnetisch als de stroom uitgaat | Dat is juist de eigenschap van hard magneetstaal. Het schroot zou dan blijven hangen.
 x zacht ijzer geleidt de stroom van de spoel beter | De stroom loopt door de windingen, niet door de kern.
 U Zacht ijzer versterkt het veld sterk en is makkelijk te ontmagnetiseren. Hard staal kies je voor permanente magneten.
 B 0
 
 #g13 4.5.4 i
 V Je schuift een ijzeren kern in een stroomspoel. De stroom blijft gelijk. Waarom wordt het magnetische veld veel sterker?
-= de weissgebiedjes in het ijzer richten zich en leveren zelf een veld in dezelfde richting
+= de weissgebiedjes in het ijzer richten zich en versterken het veld
 x het ijzer verkleint de weerstand van de spoel | De weerstand van de draad verandert niet en de stroom blijft gelijk.
-x het ijzer houdt de elektronen in de spoel vast | De elektronen in de draad worden niet door de kern beïnvloed bij een constante stroom.
+x het ijzer houdt de elektronen in de spoel vast, zodat ze zich ophopen | De elektronen in de draad worden niet door de kern beïnvloed bij een constante stroom.
 U Een ferromagnetische kern kan het veld honderden keren versterken, tot alle gebiedjes gericht zijn. Dan is het ijzer verzadigd.
 B 0
 
@@ -267,8 +267,8 @@ B 14
 
 #h05 4.6.2 i
 V Bij een fietsdynamo draait een magneet in een spoel. Je gaat twee keer zo snel fietsen. Wat gebeurt er met de opgewekte spanning als er niets is aangesloten?
-= de maximale spanning en de frequentie worden allebei 2 keer zo groot
-x alleen de frequentie wordt 2 keer zo groot | De flux verandert ook sneller, dus neemt de spanning toe.
+= de maximale spanning en de frequentie worden 2 keer zo groot
+x alleen de frequentie wordt 2 keer zo groot, de spanning blijft gelijk | De flux verandert ook sneller, dus neemt de spanning toe.
 x alleen de maximale spanning wordt 2 keer zo groot | De magneet draait vaker per seconde rond, dus de frequentie neemt ook toe.
 U $V_{ind}=NAB\omega\sin(\omega t)$. De hoeksnelheid ω bepaalt zowel de amplitude als de frequentie.
 B 15
@@ -291,9 +291,9 @@ B 15
 
 #h08 4.6.2 i p2
 V Je wilt met een dynamo een hogere maximale spanning opwekken. Welke verandering helpt niet?
-= de weerstand van de aangesloten lamp kleiner maken
+= een lamp met een kleinere weerstand aansluiten
 x meer windingen op de spoel nemen | Dit helpt wel: de maximale spanning is evenredig met N.
-x een sterkere magneet gebruiken | Dit helpt wel: de maximale spanning is evenredig met B.
+x een sterkere magneet met dezelfde vorm gebruiken | Dit helpt wel: de maximale spanning is evenredig met B.
 x de dynamo sneller laten draaien | Dit helpt wel: de maximale spanning is evenredig met ω.
 U De maximale inductiespanning is $NAB\omega$. Een kleinere weerstand geeft meer stroom, geen hogere inductiespanning.
 B 15
@@ -334,9 +334,9 @@ B 15
 
 #h13 4.6.4 i
 V Waarvoor dient de collector (commutator) in een gelijkstroommotor?
-= hij keert de stroom in de spoel elke halve omwenteling om, zodat de motor dezelfde kant op blijft draaien
+= hij keert de stroom in de spoel elke halve omwenteling om
 x hij maakt van de gelijkstroom een hogere spanning | De collector verandert de richting van de stroom in de spoel, niet de spanning.
-x hij houdt de stroom in de spoel steeds in dezelfde richting | Dan zou het krachtmoment na een halve omwenteling omdraaien en ging de spoel heen en weer.
+x hij houdt de stroom in de spoel steeds in dezelfde richting | Dan zou het krachtmoment na een halve omwenteling omdraaien en zou de spoel heen en weer gaan.
 U Zonder omkering trekt het moment de spoel telkens terug naar de evenwichtsstand.
 B 0
 
@@ -359,7 +359,7 @@ B 14
 
 #h16 4.6.4 i p1
 V Een elektrische boormachine loopt vast terwijl hij aanstaat. Waarom kan de motor dan doorbranden?
-= de tegenspanning valt weg, zodat de stroom en de warmteontwikkeling sterk toenemen
+= de tegenspanning valt weg, zodat de stroom sterk toeneemt
 x de tegenspanning wordt groter, zodat de stroom sterk toeneemt | Een stilstaande spoel wekt geen tegenspanning op. Een grotere tegenspanning zou de stroom juist verkleinen.
 x de weerstand van de spoel valt weg, zodat er kortsluiting ontstaat | De draad heeft nog steeds zijn weerstand.
 x de wrijving in de motor neemt toe doordat hij stilstaat | Als niets beweegt, ontstaat er geen wrijvingswarmte in de motor.
@@ -446,8 +446,8 @@ B 15
 
 #h26 4.6.7 i
 V Een sterke magneet valt door een verticale koperen buis veel langzamer dan door een plastic buis. Waarom?
-= de vallende magneet wekt stromen op in het koper, en hun veld remt de magneet af
-x koper trekt de magneet aan en houdt hem vast | Koper is niet ferromagnetisch. Een stilstaande magneet blijft er niet aan hangen.
+= de magneet wekt stromen op in het koper, en hun veld remt hem af
+x het koper wordt magnetisch, trekt de magneet aan en houdt hem vast | Koper is niet ferromagnetisch. Een stilstaande magneet blijft er niet aan hangen.
 x de wrijving met koper is groter dan met plastic | De magneet hoeft de buis niet eens te raken om af te remmen.
 U Dit zijn wervelstromen. In plastic kunnen geen stromen lopen, dus is er geen remkracht.
 B 15
@@ -456,7 +456,7 @@ B 15
 V Een geleidende ring wordt met constante snelheid een gebied met een homogeen magnetisch veld in getrokken, erdoorheen en er weer uit. Het veld staat loodrecht op het vlak van de ring. Het gebied is breder dan de ring. Wanneer loopt er een inductiestroom?
 = alleen tijdens het naar binnen en het naar buiten gaan
 x de hele tijd dat de ring in het veld is | Als de ring helemaal in het homogene veld is, verandert de flux niet meer.
-x alleen als de ring helemaal in het veld is | Juist dan is de flux constant en is er geen spanning.
+x alleen als de ring zich helemaal in het veld bevindt | Juist dan is de flux constant en is er geen spanning.
 x alleen tijdens het naar binnen gaan | Bij het naar buiten gaan verandert de flux ook. De stroom loopt dan andersom.
 U Bewegen in een veld is niet genoeg. De flux door de ring moet veranderen.
 B 15

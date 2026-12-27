@@ -25,7 +25,7 @@ U $\sqrt{1,2^2+0,90^2}=1,5$ m/s.
 #x04 W3 i
 V Hoe teken je het verschil $a-b$ van twee vectoren?
 = je draait b om en legt die met zijn staart aan de kop van a
-x je legt b met zijn staart aan de kop van a | Dat is de som a + b.
+x je legt b met zijn staart aan de kop van a, zonder te draaien | Dat is de som a + b.
 x je trekt de lengtes van elkaar af | Dat klopt alleen als de vectoren dezelfde richting hebben.
 U $a-b=a+(-b)$. Dit gebruik je bij $\Delta v$, bijvoorbeeld als een bal terugkaatst.
 

@@ -106,15 +106,15 @@ B 0
 
 #j13 4.7.4 i
 V Waarom bewijst polarisatie dat licht een transversale golf is?
-= alleen een trilling loodrecht op de voortplantingsrichting kan door een draaibaar filter meer of minder worden doorgelaten
-x alleen een transversale golf kan door vacuüm bewegen | Dat bewijst polarisatie niet. Het gaat hier om de trillingsrichting.
+= alleen bij een transversale golf maakt de stand van het filter verschil
+x alleen een transversale golf kan door een spiegel worden teruggekaatst | Ook geluid kaatst terug, denk aan een echo.
 x alleen een transversale golf heeft een golflengte | Ook longitudinale golven, zoals geluid, hebben een golflengte.
 U Bij een longitudinale golf is er maar één trillingsrichting: langs de voortplanting. Draaien van een filter maakt dan niets uit. Geluid in lucht kun je niet polariseren.
 B 0
 
 #j14 4.7.4 i
 V Waarom helpt een polaroid zonnebril tegen schittering van een wateroppervlak?
-= het weerkaatste licht is grotendeels horizontaal gepolariseerd en de bril laat vooral verticaal gepolariseerd licht door
+= het weerkaatste licht is vooral horizontaal gepolariseerd en dat houdt de bril tegen
 x de bril laat alleen licht met een grote golflengte door | Een polaroidfilter kiest op trillingsrichting, niet op golflengte.
 x het weerkaatste licht is ongepolariseerd en wordt daardoor volledig tegengehouden | Ongepolariseerd licht wordt maar voor de helft tegengehouden.
 U Bij weerkaatsing op een horizontaal oppervlak overheerst de horizontale trillingsrichting. Draai je je hoofd een kwartslag, dan komt de schittering terug.
@@ -123,9 +123,9 @@ B 0
 #j15 4.7.4 k
 V Welke golf kan niet gepolariseerd worden?
 = een geluidsgolf in lucht
-x een radiogolf | Dat kan wel. Daarom moet een antenne in de goede richting staan.
+x een radiogolf in lucht | Dat kan wel. Daarom moet een antenne in de goede richting staan.
 x een microgolf | Dat kan wel, bijvoorbeeld met een rooster van metalen staafjes.
-x een lichtgolf | Dat kan wel, met een polaroidfilter.
+x een lichtgolf in glas | Dat kan wel, met een polaroidfilter.
 U Geluid in lucht is longitudinaal. Alle elektromagnetische golven zijn transversaal.
 B 0
 
