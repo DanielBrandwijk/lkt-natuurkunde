@@ -9,6 +9,7 @@ import * as stand from './stand.js';
 
 const $ = (s, o = document) => o.querySelector(s);
 const scherm = $('#scherm'), tabs = $('#tabs'), venster = $('#venster');
+const OS = 'https://openstax.org/details/books/university-physics-volume-1';
 const FB = 'https://lkt.10voordeleraar.nl/s/formuleboekje_tweedegraads_natuurkunde.pdf';
 const TABS = [['vandaag', 'Vandaag', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'], ['kaart', 'Kaart', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], ['plan', 'Plan', 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4'], ['formules', 'Formules', 'M17 5H7l6 7-6 7h10'], ['meer', 'Meer', 'M5 7h14M5 12h14M5 17h14']];
 const ICOON = { groen: '✓', oranje: '~', rood: '!', grijs: '?' };
@@ -28,18 +29,16 @@ const uren = (m) => `${getal(m / 60)} uur`;
 
 /* ---------- vandaag ---------- */
 function vandaag(boven) {
-  const klaar = stand.instapKlaar(), open = lees('bezig'), her = stand.herhalen(), wisk = opslag.laatste('inst', 'wiskundeKlaar');
+  const klaar = stand.instapKlaar(), open = lees('bezig'), her = stand.herhalen().length, les = stand.volgendeLes(), wisk = opslag.laatste('inst', 'wiskundeKlaar');
   const blok = [];
   if (open) blok.push(`<section class="kaartje hoofd"><h2>Verder met de ${open.soort === 'instap' ? 'instaptoets' : 'wiskundecheck'}</h2><p>Je bent bij vraag ${open.i + 1} van ${open.ids.length}.</p><button class="knop" data-doe="verder">Verder</button></section>`);
   if (!klaar && open?.soort !== 'instap') blok.push(`<section class="kaartje hoofd"><h2>Instaptoets</h2><p>30 vragen, verdeeld zoals de echte toets. Reken op ongeveer 75 minuten. Je kunt tussendoor stoppen.</p><p>Leg klaar: een niet-grafische rekenmachine, pen en papier. Het formuleoverzicht zit in de app.</p><button class="knop" data-doe="instap">Start de instaptoets</button></section>`);
-  if (klaar) {
-    if (her.length) blok.push(`<section class="kaartje hoofd"><h2>Herhalen</h2><p>${her.length} ${her.length === 1 ? 'vraag staat' : 'vragen staan'} klaar. Wat je zeker wist maar fout had, komt eerst.</p><button class="knop" data-doe="herhaal">Start met herhalen</button></section>`);
-    else blok.push('<section class="kaartje"><h2>Herhalen</h2><p>Er staat nu niets klaar.</p></section>');
-  }
+  blok.push(`<section class="kaartje${klaar ? ' hoofd' : ''}"><h2>Oefenen</h2><p>${her ? `${her} ${her === 1 ? 'herhaling staat' : 'herhalingen staan'} klaar, aangevuld met nieuwe vragen.` : 'Nieuwe vragen, onderwerpen door elkaar.'} Kies hoeveel tijd je hebt.</p><div class="knoppen drie">${[10, 25, 60].map((m) => `<button class="knop${klaar ? '' : ' tweede'}" data-doe="oefen" data-min="${m}">${m} min</button>`).join('')}</div></section>`);
+  blok.push(`<section class="kaartje"><h2>Leren</h2>${les ? `<p>Volgende les: <b>${veilig(les.titel)}</b></p><button class="knop tweede" data-doe="les" data-id="${les.id}">Open de les</button>` : '<p>Je hebt van elke les minstens de helft van de vragen gemaakt.</p>'}<button class="regel" data-doe="lessen">Alle lessen</button></section>`);
   if (!wisk && open?.soort !== 'wiskunde') blok.push(`<section class="kaartje"><h2>Wiskundecheck</h2><p>10 korte vragen over het rekenwerk dat je nodig hebt. Ongeveer 15 minuten, los van de instaptoets.</p><button class="knop tweede" data-doe="wiskunde">Start de wiskundecheck</button></section>`);
   if (klaar) {
     const w = stand.plan().weken[0];
-    blok.push(`<section class="kaartje"><h2>In je plan: week van ${w ? kort(w.m) : 'nu'}</h2>${weekDelen(w)}<p class="klein">De uitleg en oefenvragen per onderwerp volgen, te beginnen met mechanica.</p></section>`);
+    blok.push(`<section class="kaartje"><h2>In je plan: week van ${w ? kort(w.m) : 'nu'}</h2>${weekDelen(w)}<p class="klein">Lessen en oefenvragen zijn er nu voor mechanica. De andere domeinen volgen.</p></section>`);
     blok.push(`<section class="kaartje"><h2>Uitslagen</h2><button class="regel" data-doe="uitslag" data-soort="instap">Instaptoets bekijken</button>${wisk ? '<button class="regel" data-doe="uitslag" data-soort="wiskunde">Wiskundecheck bekijken</button>' : ''}</section>`);
   } else if (wisk) blok.push('<section class="kaartje"><h2>Uitslagen</h2><button class="regel" data-doe="uitslag" data-soort="wiskunde">Wiskundecheck bekijken</button></section>');
   toon(`<h1>LKT Natuurkunde</h1>${blok.join('')}`, boven);
@@ -53,11 +52,28 @@ function kaart(boven) {
     <p class="legenda">${['groen', 'oranje', 'rood', 'grijs'].map(merk).join(' ')}</p>
     ${DOMEINEN.map((d) => `<section class="kaartje"><h2>${d.id}. ${d.naam}</h2><p class="klein">${d.vragen} van de 60 toetsvragen. ${k.domeinen[d.id].n ? `${getal(k.domeinen[d.id].goed)} van ${k.domeinen[d.id].n} goed. ` : ''}${merk(k.domeinen[d.id].kleur)}</p>
       <ul class="tegels">${d.subs.map((s) => { const p = k.subs[s.id]; return `<li><button class="tegel ${p.kleur}" data-doe="sub" data-id="${s.id}"><span class="teken" aria-hidden="true">${ICOON[p.kleur]}</span><span><b>${s.id} ${veilig(s.naam)}</b><small>${p.n ? `${getal(p.goed)} van ${p.n} goed` : 'nog geen vragen gemaakt'}${p.kleur === 'grijs' ? '' : ', ' + stand.WOORD[p.kleur]}</small></span></button></li>`; }).join('')}</ul></section>`).join('')}
-    <section class="kaartje"><h2>Wiskunde</h2><p class="klein">Geen toetsonderdeel, wel gereedschap.</p><ul class="tegels">${WISKUNDE.map((n, i) => { const p = k.per['W' + (i + 1)]; return `<li><span class="tegel ${p ? '' : 'grijs'}"><span class="teken" aria-hidden="true">${p ? (p.goed === 1 ? '✓' : p.goed ? '~' : '!') : '?'}</span><span><b>${n}</b><small>${p ? (p.goed === 1 ? 'goed' : p.goed ? 'goed, maar gegokt' : 'nog oefenen') : 'nog niet gemeten'}</small></span></span></li>`; }).join('')}</ul></section>`, boven);
+    <section class="kaartje"><h2>Wiskunde</h2><p class="klein">Geen toetsonderdeel, wel gereedschap. Tik op een onderdeel om te oefenen.</p><ul class="tegels">${WISKUNDE.map((n, i) => { const p = k.per['W' + (i + 1)]; const d = p ? p.goed / p.n : 0, t = stand.voortgang(['W' + (i + 1)]); return `<li><button class="tegel ${p ? '' : 'grijs'}" data-doe="wisk" data-id="W${i + 1}"><span class="teken" aria-hidden="true">${p ? (d >= 0.75 ? '✓' : d >= 0.5 ? '~' : '!') : '?'}</span><span><b>${n}</b><small>${p ? `${getal(p.goed)} van ${p.n} goed` : 'nog niet gemeten'}, ${t.n} ${t.n === 1 ? 'vraag' : 'vragen'}</small></span></button></li>`; }).join('')}</ul></section>`, boven);
 }
 function subVenster(id) {
   const s = SUBS.find((x) => x.id === id), f = FORMULES.filter((x) => x[4] === id);
-  open(`${s.id} ${s.naam}`, `<p class="klein">Toetsgids p. ${s.tg}</p><h3>Leerdoelen</h3><ol class="doelen">${s.doelen.map(([o, d]) => `<li><b>${veilig(o)}</b><br>${veilig(d)}</li>`).join('')}</ol>${f.length ? `<h3>Formules</h3>${f.map(formule).join('')}` : ''}`);
+  const l = stand.lessenVan(id);
+  open(`${s.id} ${s.naam}`, `${l.length ? `<h3>Lessen</h3>${l.map(lesRegel).join('')}<div class="knoppen"><button class="knop" data-doe="sub10" data-id="${id}">Oefen 10 vragen</button></div>` : '<p>Lessen en oefenvragen voor dit onderwerp volgen nog.</p>'}<p class="klein">Toetsgids p. ${s.tg}</p><h3>Leerdoelen</h3><ol class="doelen">${s.doelen.map(([o, d]) => `<li><b>${veilig(o)}</b><br>${veilig(d)}</li>`).join('')}</ol>${f.length ? `<h3>Formules</h3>${f.map(formule).join('')}` : ''}`);
+}
+
+/* ---------- lessen ---------- */
+const lesRegel = (l) => { const v = stand.voortgang(l.ld); return `<button class="regel" data-doe="les" data-id="${l.id}">${veilig(l.titel)}<small>${v.klaar} van ${v.n} vragen gemaakt</small></button>`; };
+function lessen() { open('Lessen', SUBS.filter((s) => stand.lessenVan(s.id).length).map((s) => `<section class="kaartje"><h3>${s.id} ${veilig(s.naam)}</h3>${stand.lessenVan(s.id).map(lesRegel).join('')}</section>`).join('') + '<p class="klein">Lessen voor de andere domeinen volgen.</p>'); }
+function lesVenster(id) {
+  const l = stand.LESSEN.find((x) => x.id === id), s = SUBS.find((x) => l.ld[0].startsWith(x.id + '.')), v = stand.voortgang(l.ld);
+  open(l.titel, `<section class="kaartje hoofd"><h3>De kern</h3><ul>${l.kern.map((t) => `<li>${wis(t)}</li>`).join('')}</ul></section>
+    <h3>Formules</h3>${l.formules.map((n) => formule(FORMULES.find((f) => f[0] === n))).join('')}
+    <section class="kaartje"><h3>Uitgewerkt voorbeeld</h3><p>${wis(l.vb.v)}</p><details><summary>Toon de uitwerking</summary><ol>${l.vb.stap.map((t) => `<li>${wis(t)}</li>`).join('')}</ol></details></section>
+    <section class="kaartje let"><h3>Veelgemaakte fout</h3><p>${wis(l.fout)}</p></section>
+    <details class="kaartje"><summary>Waarom is dat zo? (verdieping)</summary><p>${wis(l.diep)}</p></details>
+    <details class="kaartje"><summary>Zo leg je het uit op het vmbo</summary><p>${wis(l.vmbo)}</p></details>
+    <div class="knoppen"><button class="knop" data-doe="lesOefen" data-id="${l.id}">Oefen dit onderwerp</button></div><p class="klein">${v.klaar} van ${v.n} vragen gemaakt</p>
+    <h3>Wiskunde die je hier nodig hebt</h3>${l.wis.map((w) => `<button class="regel" data-doe="wisk" data-id="${w}">${WISKUNDE[w.slice(1) - 1]}</button>`).join('')}
+    <p class="bron">Bron: toetsgids p. ${s.tg}, leerdoelen ${l.ld.join(', ')}. Verder lezen (gratis, Engels): <a href="${OS}" target="_blank" rel="noopener">OpenStax University Physics 1</a>, hoofdstuk ${veilig(l.os)}.</p>`);
 }
 
 /* ---------- plan ---------- */
@@ -111,11 +127,13 @@ function controle() {
 
 /* ---------- vragen maken ---------- */
 const volgorde = (v) => { const g = v.o.map((t) => { const m = t.match(/^([−-]?)(\d+(?:,\d+)?)(?:·10\^(-?\d+))?(?=\s|%|°|$)/); return m ? (m[1] ? -1 : 1) * Number(m[2].replace(',', '.')) * 10 ** Number(m[3] || 0) : null; }); const i = v.o.map((_, n) => n); return g.every((x) => x !== null) ? i.sort((a, b) => g[a] - g[b]) : hussel(i); };
-function begin(soort, vragen) {
-  sessie = { soort, ids: vragen.map((v) => v.id), i: 0, volg: Object.fromEntries(vragen.map((v) => [v.id, volgorde(v)])), t: 0 };
+function begin(soort, vragen, titel) {
+  if (!vragen.length) return melding('Er zijn hier nu geen vragen beschikbaar.');
+  if (venster.open) venster.close();
+  sessie = { soort, titel, res: [], ids: vragen.map((v) => v.id), i: 0, volg: Object.fromEntries(vragen.map((v) => [v.id, volgorde(v)])), t: 0 };
   bewaarSessie(); start();
 }
-const bewaarSessie = () => { if (sessie.soort !== 'herhaal') bewaar('bezig', { soort: sessie.soort, ids: sessie.ids, i: sessie.i, volg: sessie.volg, t: sessie.t }); };
+const bewaarSessie = () => { if (sessie.soort !== 'oefen') bewaar('bezig', { soort: sessie.soort, ids: sessie.ids, i: sessie.i, volg: sessie.volg, t: sessie.t }); };
 function start() { sessie.keuze = null; sessie.na = null; sessie.sinds = Date.now(); history.pushState({ sessie: 1 }, ''); teken(); }
 const huidig = () => stand.VRAGEN.get(sessie.ids[sessie.i]);
 // Tijd per vraag; de klok staat stil als de app niet in beeld is.
@@ -124,7 +142,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pauze
 
 function tekenVraag(boven = true) {
   const v = huidig(), n = sessie.ids.length, na = sessie.na;
-  const naam = { instap: 'Instaptoets', wiskunde: 'Wiskundecheck', herhaal: 'Herhalen' }[sessie.soort];
+  const naam = { instap: 'Instaptoets', wiskunde: 'Wiskundecheck', oefen: sessie.titel }[sessie.soort];
   toon(`<header class="kopbalk"><button class="klein-knop" data-doe="stop">Stoppen</button><span>${naam}: ${sessie.i + 1} van ${n}</span><button class="klein-knop" data-doe="formulevenster">Formules</button></header>
     <progress max="${n}" value="${sessie.i + (na ? 1 : 0)}" aria-label="Voortgang"></progress>
     <h1 class="vraag">${wis(v.v)}</h1>${v.fig || ''}
@@ -139,24 +157,30 @@ async function antwoord(z) {
   const v = huidig(), g = sessie.keuze === 0 ? 1 : 0;
   sessie.t += sessie.sinds ? Date.now() - sessie.sinds : 0; sessie.sinds = null;
   const w = { g, z, o: sessie.keuze, t: Math.round(sessie.t / 1000), m: sessie.soort };
-  sessie.na = w;
+  sessie.na = w; sessie.res?.push({ id: v.id, w });
   await opslag.voegToe('antw', v.id, w);
-  if (sessie.soort === 'herhaal') { tekenVraag(false); $('#uitleg').focus(); } else volgende();
+  if (sessie.soort === 'oefen') { tekenVraag(false); $('#uitleg').focus(); } else volgende();
 }
 async function volgende() {
   sessie.t = 0; sessie.keuze = null; sessie.na = null;
   if (sessie.i + 1 < sessie.ids.length) { sessie.i++; sessie.sinds = Date.now(); bewaarSessie(); return tekenVraag(); }
-  const s = sessie.soort; sessie = null;
-  if (s === 'herhaal') { melding('Klaar met herhalen.'); if (history.state?.sessie) history.back(); return teken(); }
+  const s = sessie.soort, res = sessie.res; sessie = null;
+  if (s === 'oefen') { if (history.state?.sessie) history.back(); menu(); return klaarMet(res); }
   bewaar('bezig', null);
   if (s === 'instap') await opslag.voegToe('inst', 'planStart', iso(leerweek(new Date())));
   await opslag.voegToe('inst', s + 'Klaar', iso(new Date()));
   if (history.state?.sessie) history.back();
   menu(); uitslag(s);
 }
-function stop() { if (!sessie) return; pauze(); if (sessie.soort !== 'herhaal') melding('Bewaard. Je kunt later verder.'); sessie = null; if (venster.open) venster.close(); teken(); }
+function stop() { if (!sessie) return; pauze(); melding(sessie.soort === 'oefen' ? 'Gestopt. Je antwoorden zijn bewaard.' : 'Bewaard. Je kunt later verder.'); sessie = null; if (venster.open) venster.close(); teken(); }
 addEventListener('popstate', () => { if (sessie) stop(); });
 
+function klaarMet(res) {
+  const goed = res.filter((x) => x.w.g).length, zf = res.filter((x) => !x.w.g && x.w.z === 3).length, mis = res.filter((x) => !x.w.g);
+  const lds = new Set(mis.map((x) => stand.VRAGEN.get(x.id).ld)), les = stand.LESSEN.filter((l) => l.ld.some((d) => lds.has(d)));
+  toon(`<h1>Klaar</h1><section class="kaartje hoofd"><p class="groot">${goed} van ${res.length} goed</p><p>${zf ? `${zf} keer was je zeker, maar was het fout. Die ${zf === 1 ? 'vraag staat' : 'vragen staan'} in je volgende sessie vooraan.` : 'Je was nergens zeker en toch fout.'}</p></section>
+    ${les.length ? `<section class="kaartje"><h2>Lees deze lessen nog eens</h2>${les.map(lesRegel).join('')}</section>` : ''}<div class="knoppen"><button class="knop" data-doe="naar" data-naar="vandaag">Naar vandaag</button><button class="knop tweede" data-doe="naar" data-naar="kaart">Bekijk de kaart</button></div>`);
+}
 function uitslag(soort) {
   const eerste = new Map();
   for (const x of opslag.antwoorden()) if (x.w.m === soort && stand.VRAGEN.has(x.k)) eerste.set(x.k, x.w);
@@ -176,7 +200,11 @@ const DOE = {
   verder: () => { const b = lees('bezig'); sessie = b; start(); },
   instap: () => begin('instap', hussel(stand.instapVragen())),
   wiskunde: () => begin('wiskunde', stand.wiskundeVragen()),
-  herhaal: () => begin('herhaal', stand.herhalen().slice(0, 20)),
+  oefen: (b) => begin('oefen', stand.oefensessie(Number(b.dataset.min)), 'Oefenen'),
+  les: (b) => lesVenster(b.dataset.id), lessen,
+  lesOefen: (b) => { const l = stand.LESSEN.find((x) => x.id === b.dataset.id); begin('oefen', stand.onderwerp(l.ld), l.titel); },
+  sub10: (b) => { const s = SUBS.find((x) => x.id === b.dataset.id); begin('oefen', stand.onderwerp(s.doelen.map((_, i) => `${s.id}.${i + 1}`)), s.naam); },
+  wisk: (b) => begin('oefen', stand.onderwerp([b.dataset.id]), WISKUNDE[b.dataset.id.slice(1) - 1]),
   kies: (b) => { sessie.keuze = Number(b.dataset.o); tekenVraag(false); $(`[data-o="${b.dataset.o}"]`).focus({ preventScroll: true }); },
   zeker: (b) => antwoord(Number(b.dataset.z)), volgende, stop: () => history.back(),
   sub: (b) => subVenster(b.dataset.id), sluit: () => venster.close(), formulevenster: () => open('Formules', formuleHtml()),

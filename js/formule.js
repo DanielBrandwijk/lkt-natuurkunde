@@ -34,7 +34,7 @@ function mathml(bron) {
       if (n === 'left') { const o = t[i++]; let b = ''; while (t[i] !== '\\right') { if (i >= t.length) throw new Error('\\right ontbreekt in ' + bron); b += metIndex(); } i++; const s = t[i++]; return `<mrow><mo stretchy="true">${o}</mo>${b}<mo stretchy="true">${s}</mo></mrow>`; }
       if (LETTER[n]) return `<mi${n === 'infty' ? ' mathvariant="normal"' : ''}>${LETTER[n]}</mi>`;
       if (TEKEN[n]) return `<mo>${TEKEN[n]}</mo>`;
-      if (FUNCTIE.includes(n)) return `<mi>${n}</mi><mo>&#x2061;</mo>`;
+      if (FUNCTIE.includes(n)) return '^_'.includes(t[i] || ' ') ? `<mi>${n}</mi>` : `<mi>${n}</mi><mo>&#x2061;</mo>`;
       throw new Error('onbekend: ' + x);
     }
     if (/^\d/.test(x)) return `<mn>${x}</mn>`;

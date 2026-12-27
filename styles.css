@@ -38,6 +38,8 @@ button:disabled { cursor: default; }
 .klein-knop { min-height: 44px; padding: .4rem .8rem; border-radius: 10px; border: 1px solid var(--rand); background: var(--vlak); color: var(--diep); font-weight: 600; font-size: .9rem; }
 .knoppen { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem; }
 .drie .knop { flex: 1; padding-inline: .4rem; }
+.regel small { display: block; font-weight: 400; }
+.let { border-left: 5px solid var(--oranje); }
 .regel { display: block; width: 100%; min-height: 48px; text-align: left; background: none; border: 0; border-top: 1px solid var(--rand); color: var(--diep); font-weight: 600; padding: .6rem 0; }
 label { display: block; font-weight: 600; margin: 0 0 .75rem; }
 input, select, textarea { display: block; width: 100%; min-height: 48px; margin-top: .25rem; padding: .6rem .7rem; border: 1px solid var(--zacht); border-radius: 10px; background: var(--vlak); font-weight: 400; }
@@ -81,7 +83,7 @@ progress { width: 100%; height: 8px; margin: .7rem 0; border: 0; border-radius: 
 progress::-webkit-progress-bar { background: var(--grijs-v); } progress::-webkit-progress-value { background: var(--groen); } progress::-moz-progress-bar { background: var(--groen); }
 h1.vraag { font-size: 1.15rem; font-weight: 600; line-height: 1.5; color: var(--inkt); }
 .fig { display: block; width: 100%; max-width: 26rem; margin: 0 0 1rem; background: var(--vlak); border-radius: 8px; } .fig text { font-size: 12px; fill: var(--inkt); }
-.rooster { stroke: var(--rand); } .lijn { fill: none; stroke: var(--blauw); stroke-width: 3; stroke-linejoin: round; }
+.rooster { stroke: var(--rand); } .nul { stroke: var(--inkt); stroke-width: 1.5; } .lijn { fill: none; stroke: var(--blauw); stroke-width: 3; stroke-linejoin: round; }
 .opties { display: grid; gap: .6rem; margin-bottom: 1.2rem; }
 .optie { display: flex; align-items: center; gap: .8rem; min-height: 56px; text-align: left; padding: .6rem .8rem; border: 2px solid var(--rand); border-radius: 12px; background: var(--vlak); color: var(--inkt); }
 .optie[aria-checked=true] { border-color: var(--diep); background: var(--mint); }
@@ -90,6 +92,9 @@ h1.vraag { font-size: 1.15rem; font-weight: 600; line-height: 1.5; color: var(--
 .waarom li { margin-bottom: .5rem; }
 #uitleg { outline: none; }
 summary { display: flex; gap: .7rem; cursor: pointer; min-height: 44px; } summary small { display: block; }
+.kaartje > h3:first-child { margin-top: 0; }
+summary { font-weight: 600; justify-content: space-between; align-items: center; } summary > span:not(.teken) { flex: 1; font-weight: 400; }
+summary::after { content: '▾'; color: var(--diep); } details[open] > summary::after { content: '▴'; }
 details[open] summary { margin-bottom: 1rem; }
 
 dialog { width: min(46rem, 100%); max-width: 100%; height: 100%; max-height: 100%; margin: 0 auto; border: 0; padding: 0 1rem 2rem; background: var(--grond); color: var(--inkt); }

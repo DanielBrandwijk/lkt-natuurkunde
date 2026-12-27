@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { DOMEINEN, SUBS } from '../js/stof.js';
 import { wis } from '../js/formule.js';
 import FORMULES from '../js/formules.js';
+import LESSEN from '../js/lessen/mechanica.js';
 
 /* ---------- rekenen met eenheden: [m, kg, s, A, K] ---------- */
 class Q {
@@ -22,7 +23,9 @@ const E = {
   m: [1, 1, 0, 0, 0, 0], cm: [0.01, 1, 0, 0, 0, 0], nm: [1e-9, 1, 0, 0, 0, 0], 'm^3': [1, 3, 0, 0, 0, 0], 'cm^3': [1e-6, 3, 0, 0, 0, 0], kg: [1, 0, 1, 0, 0, 0], s: [1, 0, 0, 1, 0, 0], uur: [3600, 0, 0, 1, 0, 0],
   'm/s': [1, 1, 0, -1, 0, 0], 'm/s^2': [1, 1, 0, -2, 0, 0], 'kg/m^3': [1, -3, 1, 0, 0, 0], N: [1, 1, 1, -2, 0, 0], 'N/m': [1, 0, 1, -2, 0, 0], J: [1, 2, 1, -2, 0, 0], eV: [1.602176565e-19, 2, 1, -2, 0, 0],
   Pa: [1, -1, 1, -2, 0, 0], bar: [1e5, -1, 1, -2, 0, 0], K: [1, 0, 0, 0, 0, 1], '°C': [1, 0, 0, 0, 0, 1], 'J/(kg·K)': [1, 2, 0, -2, 0, -1], Hz: [1, 0, 0, -1, 0, 0], Bq: [1, 0, 0, -1, 0, 0],
-  A: [1, 0, 0, 0, 1, 0], V: [1, 2, 1, -3, -1, 0], 'Ω': [1, 2, 1, -3, -2, 0], C: [1, 0, 0, 1, 1, 0], T: [1, 0, 1, -2, -1, 0], 'J·s': [1, 2, 1, -1, 0, 0], '1/m': [1, -1, 0, 0, 0, 0], dpt: [1, -1, 0, 0, 0, 0],
+  km: [1000, 1, 0, 0, 0, 0], A: [1, 0, 0, 0, 1, 0], 'km/h': [1 / 3.6, 1, 0, -1, 0, 0], min: [60, 0, 0, 1, 0, 0], ms: [1e-3, 0, 0, 1, 0, 0], g: [1e-3, 0, 1, 0, 0, 0], 'g/cm^3': [1000, -3, 1, 0, 0, 0],
+  'rad/s': [1, 0, 0, -1, 0, 0], 'N·m': [1, 2, 1, -2, 0, 0], 'N·s': [1, 1, 1, -1, 0, 0], 'kg·m/s': [1, 1, 1, -1, 0, 0], W: [1, 2, 1, -3, 0, 0], kW: [1000, 2, 1, -3, 0, 0], kWh: [3.6e6, 2, 1, -2, 0, 0],
+  'm^2': [1, 2, 0, 0, 0, 0], 'cm^2': [1e-4, 2, 0, 0, 0, 0], L: [1e-3, 3, 0, 0, 0, 0], mL: [1e-6, 3, 0, 0, 0, 0], 'L/min': [1e-3 / 60, 3, 0, -1, 0, 0], 'm^3/s': [1, 3, 0, -1, 0, 0], V: [1, 2, 1, -3, -1, 0], 'Ω': [1, 2, 1, -3, -2, 0], C: [1, 0, 0, 1, 1, 0], T: [1, 0, 1, -2, -1, 0], 'J·s': [1, 2, 1, -1, 0, 0], '1/m': [1, -1, 0, 0, 0, 0], dpt: [1, -1, 0, 0, 0, 0],
 };
 const q = (w, e = '') => {
   if (w instanceof Q) return w;
@@ -33,6 +36,7 @@ const uit = (x, e) => (e === '°C' ? x.w - 273.15 : x.w / E[e][0]);
 
 /* ---------- constanten uit het formuleboekje, p. 2 ---------- */
 const g = q(9.81, 'm/s^2'), p0 = q(1.013e5, 'Pa'), h = q(6.62607e-34, 'J·s'), c = q(2.99792458e8, 'm/s'), e = q(1.602176565e-19, 'C'), RH = q(1.096775834e7, '1/m');
+const G = new Q(6.67384e-11, [3, -1, -2, 0, 0]);
 const mp = q(1.672621777e-27, 'kg'), me = 9.10938291e-31, sin = (d) => Math.sin(d * Math.PI / 180), cos = (d) => Math.cos(d * Math.PI / 180);
 const lijn = (a, b) => q(1).div(RH.x(1 / a ** 2 - 1 / b ** 2)), nm = (a, b) => 1e9 * lijn(a, b).w;
 
@@ -82,6 +86,27 @@ const INZICHT = {
   i29: () => { const a = (238 - 206) / 4; return a === 8 && 82 - (92 - 2 * a) === 6; },
 };
 
+/* ---------- berekeningen als tekst, zoals 5[N]*2[m]*cos(30) ---------- */
+// Hoeken in sin, cos en tan zijn in graden. Bij een denkfout komt een hoek als getal in graden uit atan, asin en acos.
+function reken(tekst, graden) {
+  const t = tekst.match(/\d+(?:\.\d+)?(?:e-?\d+)?|[a-zA-Z]+|\[[^\]]+\]|[-+*/^()]|\S/g); let i = 0;
+  const pak = (x) => { if (t[i] !== x) throw new Error(`${x} verwacht in ${tekst}`); i++; };
+  const som = () => { let a = keer(); while (t[i] === '+' || t[i] === '-') a = t[i++] === '+' ? a.plus(keer()) : a.min(keer()); return a; };
+  const keer = () => { let a = macht(); while (t[i] === '*' || t[i] === '/') a = t[i++] === '*' ? a.x(macht()) : a.div(macht()); return a; };
+  const macht = () => { if (t[i] === '-') { i++; return q(-1).x(macht()); } const a = atoom(); if (t[i] === '^') { i++; return a.tot(macht().getal); } return a; };
+  const boog = (w) => q(graden ? w * 180 / Math.PI : w);
+  const F = { sqrt: (x) => x.tot(0.5), sin: (x) => q(sin(x.getal)), cos: (x) => q(cos(x.getal)), tan: (x) => q(sin(x.getal) / cos(x.getal)), asin: (x) => boog(Math.asin(x.getal)), acos: (x) => boog(Math.acos(x.getal)), atan: (x) => boog(Math.atan(x.getal)) };
+  const atoom = () => {
+    const x = t[i++];
+    if (x === '(') { const a = som(); pak(')'); return a; }
+    if (/^\d/.test(x || '')) return t[i]?.[0] === '[' ? q(Number(x), t[i++].slice(1, -1)) : q(Number(x));
+    if (F[x]) { pak('('); const a = som(); pak(')'); return F[x](a); }
+    if (x === 'g') return g; if (x === 'G') return G; if (x === 'pi') return q(Math.PI);
+    throw new Error(`onbekend in berekening: ${x}`);
+  };
+  const a = som(); if (i !== t.length) throw new Error('berekening niet helemaal gelezen: ' + tekst); return a;
+}
+
 /* ---------- een antwoord uit de tekst lezen ---------- */
 function lees(t) {
   const m = t.replace(/^.* en (?=[\d,]+ keer)/, '').replace(/ keer zo groot$/, '').match(/^([+−-]?)(\d+(?:,\d+)?)(?:·10\^(-?\d+))?\s*(.*)$/);
@@ -92,6 +117,7 @@ function lees(t) {
 const past = (a, x) => Math.abs(a.w - x) <= a.stap * 0.5 * (1 + 1e-6);
 
 /* ---------- alle vragen langslopen ---------- */
+const perDoel = {}, proef = {};
 const fouten = [], gezien = new Set(), telling = {};
 let nagerekend = 0;
 const doelen = new Set(SUBS.flatMap((s) => s.doelen.map((_, i) => `${s.id}.${i + 1}`)));
@@ -107,9 +133,10 @@ for (const b of readdirSync(new URL('../js/vragen/', import.meta.url))) {
     if (!v.u || !v.b) mis('uitleg of bron ontbreekt');
     for (const t of [v.v, v.u, v.b, ...v.o, ...v.f]) { try { wis(t); } catch (err) { mis('formule: ' + err.message); } }
     if (b === 'instap.js') telling[v.ld[0]] = (telling[v.ld[0]] || 0) + 1;
+    if (v.proef) (proef[v.proef] ??= {})[v.ld.slice(0, 3)] = (proef[v.proef][v.ld.slice(0, 3)] || 0) + 1; else if (b !== 'instap.js') perDoel[v.ld] = (perDoel[v.ld] || 0) + 1;
     if (v.s !== 'r') { if (INZICHT[v.id] && !INZICHT[v.id]()) mis('inzichtvraag klopt niet'); continue; }
     if (LOS[v.id]) { if (!LOS[v.id]()) mis('losse controle klopt niet'); nagerekend++; continue; }
-    const som = SOM[v.id];
+    const som = v.som ? { sig: v.sig, dec: v.dec, goed: () => reken(v.som[0]), fout: v.som.slice(1).map((x) => reken(x, true).getal) } : SOM[v.id];
     if (!som) { mis('rekenvraag zonder berekening'); continue; }
     try {
       const a = v.o.map(lees), goed = som.goed();
@@ -127,9 +154,18 @@ for (const b of readdirSync(new URL('../js/vragen/', import.meta.url))) {
 for (const [d, n] of Object.entries({ 1: 9, 2: 3, 3: 4, 4: 7, 5: 3, 6: 4 })) if (telling[d] !== n) fouten.push(`instaptoets: domein ${d} heeft ${telling[d]} vragen in plaats van ${n}`);
 if (DOMEINEN.reduce((t, d) => t + d.vragen, 0) !== 60 || doelen.size !== 176) fouten.push('toetsmatrijs klopt niet');
 for (const f of FORMULES) { if (!SUBS.some((s) => s.id === f[4])) fouten.push('formule bij onbekend subdomein: ' + f[0]); try { wis(`$${f[1]}$`); } catch (err) { fouten.push(`formule ${f[0]}: ${err.message}`); } }
+const inLes = new Set(LESSEN.flatMap((l) => l.ld));
+for (const l of LESSEN) {
+  const mis = (t) => fouten.push(`les ${l.id}: ${t}`);
+  for (const t of [...l.kern, l.vb.v, ...l.vb.stap, l.fout, l.diep, l.vmbo]) try { wis(t); } catch (err) { mis(err.message); }
+  for (const f of l.formules) if (!FORMULES.some((x) => x[0] === f)) mis('onbekende formule ' + f);
+  for (const [t, som] of l.vb.som) try { const a = lees(t), y = reken(som); y.gelijk(q(1, a.e)); if (!past(a, uit(y, a.e))) mis(`voorbeeld geeft ${t}, berekend ${uit(y, a.e)}`); } catch (err) { mis(err.message); }
+}
+for (const d of [...doelen].filter((x) => x[0] === '1')) if (!inLes.has(d)) fouten.push(`leerdoel ${d} heeft geen les`); else if ((perDoel[d] || 0) < 3) fouten.push(`leerdoel ${d} heeft maar ${perDoel[d] || 0} oefenvragen`);
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-for (const m of ['js/', 'js/vragen/']) for (const b of readdirSync(new URL('../' + m, import.meta.url))) if (b.endsWith('.js') && !sw.includes(`'./${m}${b}'`)) fouten.push(`${m}${b} ontbreekt in sw.js, dus niet offline`);
+for (const m of ['js/', 'js/lessen/', 'js/vragen/']) for (const b of readdirSync(new URL('../' + m, import.meta.url))) if (b.endsWith('.js') && !sw.includes(`'./${m}${b}'`)) fouten.push(`${m}${b} ontbreekt in sw.js, dus niet offline`);
 
 console.log(`${gezien.size} vragen, ${nagerekend} nagerekend, ${FORMULES.length} formules, ${fouten.length} fouten`);
+console.log('voor proeftoetsen bewaard:', JSON.stringify(proef));
 fouten.forEach((f) => console.log('- ' + f));
 process.exitCode = fouten.length ? 1 : 0;

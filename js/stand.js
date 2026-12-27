@@ -1,13 +1,19 @@
 // Rekent uit de antwoorden: kaart per subdomein, wat er herhaald moet worden en het studieplan.
 import { DOMEINEN, SUBS } from './stof.js';
-import { DAG, iso, dag, plusDagen, leerweek } from './hulp.js';
+import { DAG, iso, dag, plusDagen, leerweek, hussel } from './hulp.js';
 import { volgende, wacht } from './fsrs.js';
 import * as opslag from './opslag.js';
 import instap from './vragen/instap.js';
 import wiskunde from './vragen/wiskunde.js';
+import m1 from './vragen/m1-bewegingen.js';
+import m2 from './vragen/m2-krachten.js';
+import m3 from './vragen/m3-behoud.js';
+import m4 from './vragen/m4-vloeistoffen.js';
+import wm from './vragen/w-mechanica.js';
+import mechanica from './lessen/mechanica.js';
 
 export const GENOEG = 5;      // minder antwoorden dan dit: nog geen kleur
-export const VRAGEN = new Map([...instap, ...wiskunde].map((v) => [v.id, v]));
+export const VRAGEN = new Map([...instap, ...wiskunde, ...wm, ...m1, ...m2, ...m3, ...m4].map((v) => [v.id, v]));
 export const subVan = (v) => (v.ld[0] === 'W' ? v.ld : v.ld.split('.').slice(0, 2).join('.'));
 
 // Een vraag is te zien als hij niet als twijfel is gemarkeerd of gemeld, of als hij daarna is goedgekeurd.
@@ -49,6 +55,53 @@ export const instapKlaar = () => opslag.laatste('inst', 'instapKlaar');
 export const instapVragen = () => instap.filter(zichtbaar);
 export const wiskundeVragen = () => wiskunde.filter(zichtbaar);
 
+/* ---------- lessen en oefensessies ---------- */
+export const LESSEN = mechanica;
+export const lessenVan = (sub) => LESSEN.filter((l) => l.ld[0].startsWith(sub + '.'));
+// Vragen voor een proeftoets en de instaptoets komen nooit als nieuwe vraag in een oefening.
+const VAST = new Set(instap.map((v) => v.id));
+const OEFEN = [...VRAGEN.values()].filter((v) => !v.proef && !VAST.has(v.id));
+const gemaakt = () => new Map(opslag.antwoorden().map((x) => [x.k, x.op]));
+export function voortgang(lds) { const g = gemaakt(), l = OEFEN.filter((v) => lds.includes(v.ld)); return { n: l.length, klaar: l.filter((v) => g.has(v.id)).length }; }
+
+// Eén onderwerp oefenen: eerst wat je nog niet had, daarna wat het langst geleden is.
+export function onderwerp(lds, n = 10) {
+  const g = gemaakt();
+  return hussel(OEFEN.filter((v) => lds.includes(v.ld) && zichtbaar(v))).sort((a, b) => (g.get(a.id) || 0) - (g.get(b.id) || 0)).slice(0, n);
+}
+// Hoeveel vragen in de tijd passen: jouw eigen tempo (middelste van de laatste 40) plus tijd voor de uitleg.
+export function aantal(minuten) {
+  const t = opslag.antwoorden().slice(-40).map((x) => x.w.t).sort((a, b) => a - b), tempo = t.length < 5 ? 90 : Math.min(180, Math.max(45, t[t.length >> 1]));
+  return Math.max(3, Math.round(minuten * 60 / (tempo + 45)));
+}
+// Nieuwe vragen, verdeeld over de subdomeinen: zwak en zwaarwegend krijgt er meer. Binnen een subdomein eerst het leerdoel met de minste antwoorden.
+function nieuw(n) {
+  const g = gemaakt(), { subs } = kaart(), per = {}, doel = {};
+  for (const v of OEFEN) if (v.ld[0] !== 'W') { if (g.has(v.id)) doel[v.ld] = (doel[v.ld] || 0) + 1; else if (zichtbaar(v)) (per[subVan(v)] ??= []).push(v); }
+  const rij = Object.entries(per).map(([id, l]) => { const s = SUBS.find((x) => x.id === id), k = subs[id]; return { l: hussel(l), belang: s.gewicht * (1.2 - (k.goed + 1) / (k.n + 2)), al: 0 }; });
+  const uit = [];
+  while (uit.length < n) {
+    const x = rij.filter((y) => y.l.length).sort((a, b) => b.belang / (b.al + 1) - a.belang / (a.al + 1))[0];
+    if (!x) break;
+    const v = x.l.reduce((a, b) => ((doel[b.ld] || 0) < (doel[a.ld] || 0) ? b : a));
+    x.l.splice(x.l.indexOf(v), 1); x.al++; doel[v.ld] = (doel[v.ld] || 0) + 1; uit.push(v);
+  }
+  return uit;
+}
+// Een sessie: hoogstens 60% herhaling zolang er nieuwe vragen zijn. Zeker maar fout staat vooraan, de rest door elkaar.
+export function oefensessie(minuten) {
+  const n = aantal(minuten), her = herhalen(), vers = nieuw(n - Math.min(her.length, Math.ceil(n * 0.6)));
+  const oud = her.slice(0, n - vers.length), laatst = new Map(opslag.antwoorden().map((x) => [x.k, x.w]));
+  const eerst = oud.filter((v) => { const w = laatst.get(v.id); return !w.g && w.z === 3; });
+  return [...eerst, ...hussel([...oud.filter((v) => !eerst.includes(v)), ...vers])];
+}
+// Volgende les: het belangrijkste subdomein uit je plan, eerste les waarvan nog geen helft van de vragen is gemaakt.
+export function volgendeLes() {
+  const orde = plan().werk.map((x) => x.s.id);
+  return [...LESSEN].sort((a, b) => plek(orde, a) - plek(orde, b)).find((l) => { const v = voortgang(l.ld); return v.klaar < v.n / 2; });
+}
+const plek = (orde, l) => { const i = orde.indexOf(l.ld[0].slice(0, 3)); return i < 0 ? 99 : i; };
+
 /* ---------- studieplan ---------- */
 const MIN_PER_VRAAG = 70;     // ruwe schatting: studietijd per toetsvraag, inclusief herhalen
 export const PROEF_UREN = 10; // drie proeftoetsen met nabespreking
@@ -72,5 +125,5 @@ export function plan(nu = new Date()) {
   }
   let past = null;
   if (toets) { const n = weken.filter((w) => w.rust && w.sleutel < toets).length, over = Math.max(0, Math.floor((dag(toets) - begin) / DAG / 7) - n); past = { over, nodig: over ? Math.ceil(totaal / over / 5) * 5 : null, ok: over * week >= totaal }; }
-  return { weken, totaal, week, toets, past, eind: plusDagen(weken.at(-1)?.m || begin, 6) };
+  return { werk, weken, totaal, week, toets, past, eind: plusDagen(weken.at(-1)?.m || begin, 6) };
 }

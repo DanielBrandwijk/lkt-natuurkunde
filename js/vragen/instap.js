@@ -67,7 +67,7 @@ export default [
   u: r`$e=1-\frac{T_C}{T_H}=1-\frac{300}{600}=0,50$. Dit is de bovengrens. Een echte motor haalt minder.`,
   b: 'FB p. 11, rendement Carnotmotor; TG p. 13' },
 
-{ id: 'i13', ld: '3.1.2', s: 'i', v: 'Je maakt een slinger vier keer zo lang en hangt er een twee keer zo zwaar gewicht aan. De uitwijking blijft klein. Wat gebeurt er met de slingertijd?',
+{ id: 'i13', ld: '3.1.2', s: 'i', v: 'Je maakt een slinger vier keer zo lang en hangt er een blokje met twee keer zoveel massa aan. De uitwijking blijft klein. Wat gebeurt er met de slingertijd?',
   o: ['die wordt 2 keer zo groot', 'die wordt 4 keer zo groot', 'die wordt 2,8 keer zo groot', 'die blijft gelijk'],
   f: ['De slingertijd hangt af van de wortel van de lengte, niet van de lengte zelf.', 'Hier is ook de massa meegenomen (√8). De massa heeft geen invloed op de slingertijd.', 'Dat de massa niet uitmaakt klopt, maar de lengte telt wel mee.'],
   u: r`$T=2\pi\sqrt{\frac{l}{g}}$. De massa komt er niet in voor. Vier keer zo lang geeft een slingertijd die $\sqrt{4}=2$ keer zo groot is.`,

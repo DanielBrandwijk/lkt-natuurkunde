@@ -1,9 +1,10 @@
 // Zorgt dat de app installeerbaar is en ook zonder internet opent. Bij elke uitgave de versie ophogen.
-const CACHE = 'lkt-v1';
+const CACHE = 'lkt-v2';
 const BESTANDEN = [
   './', './index.html', './styles.css', './config.js', './manifest.webmanifest',
-  './js/app.js', './js/figuur.js', './js/formule.js', './js/formules.js', './js/fsrs.js', './js/hulp.js', './js/opslag.js', './js/stand.js', './js/stof.js', './js/sync.js',
-  './js/vragen/instap.js', './js/vragen/wiskunde.js',
+  './js/app.js', './js/bron.js', './js/figuur.js', './js/formule.js', './js/formules.js', './js/fsrs.js', './js/hulp.js', './js/opslag.js', './js/stand.js', './js/stof.js', './js/sync.js',
+  './js/lessen/mechanica.js',
+  './js/vragen/instap.js', './js/vragen/m1-bewegingen.js', './js/vragen/m2-krachten.js', './js/vragen/m3-behoud.js', './js/vragen/m4-vloeistoffen.js', './js/vragen/w-mechanica.js', './js/vragen/wiskunde.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'
 ];
 self.addEventListener('install', (e) => {
