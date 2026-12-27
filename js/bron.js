@@ -6,13 +6,15 @@
 //   V vraag
 //   G van tot stap / van tot stap / x,y x,y ... / naam x-as / naam y-as      (alleen bij een grafiek)
 //                                 in plaats van punten: sin A T, exp A halveringstijd, of staaf x,y x,y ...
+//                                 punten mogen een letter krijgen: x,y:A op de lijn, *x,y:A los in het vlak
+//   T breedte hoogte / onderdelen / beschrijving                          (losse tekening, zie figuur.js)
 //   = goed antwoord | berekening                                             (berekening alleen bij r)
 //   x fout antwoord | berekening van de denkfout | waarom het fout is        (bij i en k zonder berekening)
 //   U uitleg
 //   B bladzijde in het formuleboekje, 0 = staat er niet in
 // De berekeningen worden nagerekend door tools/narekenen.mjs.
 import { SUBS, WISKUNDE } from './stof.js';
-import { grafiek } from './figuur.js';
+import { grafiek, tekening } from './figuur.js';
 
 const nr = (t) => t.trim().split(/\s+/).map(Number);
 function herkomst(ld, blz) {
@@ -33,7 +35,8 @@ export function bron(tekst) {
       if (r[0] === 'V') v.v = t;
       else if (r[0] === 'U') v.u = t;
       else if (r[0] === 'B') blz = t;
-      else if (r[0] === 'G') { const [x, y, p, xl, yl] = t.split(' / '); const w = p.trim().split(/\s+/), vorm = /^[a-z]/.test(w[0]) ? w.shift() : undefined; v.fig = grafiek({ x: nr(x), y: nr(y), p: vorm === 'sin' || vorm === 'exp' ? [w.map(Number)] : w.map((q) => q.split(',').map(Number)), xl, yl, vorm }); }
+      else if (r[0] === 'G') { const [x, y, p, xl, yl] = t.split(' / '); const w = p.trim().split(/\s+/), vorm = /^[a-z]/.test(w[0]) ? w.shift() : undefined; v.fig = grafiek({ x: nr(x), y: nr(y), p: vorm === 'sin' || vorm === 'exp' ? [w.map(Number)] : w.map((q) => { const [, ster, a, b, , l] = q.match(/^(\*?)([-\d.]+),([-\d.]+)(:(\S+))?$/), u = [Number(a), Number(b)]; if (l) u.push(l); if (ster) u.los = true; return u; }), xl, yl, vorm }); }
+      else if (r[0] === 'T') v.fig = tekening(t);
       else if (r[0] === '=' || r[0] === 'x') {
         if (d.length !== (r[0] === '=' ? 1 : 2) + (s === 'r' ? 1 : 0)) throw new Error(`${id}: regel klopt niet: ${r}`);
         v.o.push(d[0]); if (s === 'r') v.som.push(d[1]); if (r[0] === 'x') v.f.push(d.at(-1));

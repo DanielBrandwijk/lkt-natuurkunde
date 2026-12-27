@@ -38,7 +38,7 @@ function vandaag(boven) {
   if (!wisk && open?.soort !== 'wiskunde') blok.push(`<section class="kaartje"><h2>Wiskundecheck</h2><p>10 korte vragen over het rekenwerk dat je nodig hebt. Ongeveer 15 minuten, los van de instaptoets.</p><button class="knop tweede" data-doe="wiskunde">Start de wiskundecheck</button></section>`);
   if (klaar) {
     const w = stand.plan().weken[0];
-    blok.push(`<section class="kaartje"><h2>In je plan: week van ${w ? kort(w.m) : 'nu'}</h2>${weekDelen(w)}<p class="klein">Lessen en oefenvragen zijn er nu voor vier van de zes domeinen. Warmteleer en optica volgen.</p></section>`);
+    blok.push(`<section class="kaartje"><h2>In je plan: week van ${w ? kort(w.m) : 'nu'}</h2>${weekDelen(w)}<p class="klein">Lessen en oefenvragen zijn er nu voor alle zes domeinen. De proeftoetsen volgen.</p></section>`);
     blok.push(`<section class="kaartje"><h2>Uitslagen</h2><button class="regel" data-doe="uitslag" data-soort="instap">Instaptoets bekijken</button>${wisk ? '<button class="regel" data-doe="uitslag" data-soort="wiskunde">Wiskundecheck bekijken</button>' : ''}</section>`);
   } else if (wisk) blok.push('<section class="kaartje"><h2>Uitslagen</h2><button class="regel" data-doe="uitslag" data-soort="wiskunde">Wiskundecheck bekijken</button></section>');
   toon(`<h1>LKT Natuurkunde</h1>${blok.join('')}`, boven);
@@ -62,10 +62,10 @@ function subVenster(id) {
 
 /* ---------- lessen ---------- */
 const lesRegel = (l) => { const v = stand.voortgang(l.ld); return `<button class="regel" data-doe="les" data-id="${l.id}">${veilig(l.titel)}<small>${v.klaar} van ${v.n} vragen gemaakt</small></button>`; };
-function lessen() { open('Lessen', SUBS.filter((s) => stand.lessenVan(s.id).length).map((s) => `<section class="kaartje"><h3>${s.id} ${veilig(s.naam)}</h3>${stand.lessenVan(s.id).map(lesRegel).join('')}</section>`).join('') + '<p class="klein">Lessen voor de andere domeinen volgen.</p>'); }
+function lessen() { open('Lessen', SUBS.filter((s) => stand.lessenVan(s.id).length).map((s) => `<section class="kaartje"><h3>${s.id} ${veilig(s.naam)}</h3>${stand.lessenVan(s.id).map(lesRegel).join('')}</section>`).join('')); }
 function lesVenster(id) {
   const l = stand.LESSEN.find((x) => x.id === id), s = SUBS.find((x) => l.ld[0].startsWith(x.id + '.')), v = stand.voortgang(l.ld);
-  open(l.titel, `<section class="kaartje hoofd"><h3>De kern</h3><ul>${l.kern.map((t) => `<li>${wis(t)}</li>`).join('')}</ul></section>
+  open(l.titel, `<section class="kaartje hoofd"><h3>De kern</h3><ul>${l.kern.map((t) => `<li>${wis(t)}</li>`).join('')}</ul></section>${l.fig || ''}
     ${l.formules.length ? '<h3>Formules</h3>' : ''}${l.formules.map((n) => formule(FORMULES.find((f) => f[0] === n))).join('')}
     <section class="kaartje"><h3>Uitgewerkt voorbeeld</h3><p>${wis(l.vb.v)}</p><details><summary>Toon de uitwerking</summary><ol>${l.vb.stap.map((t) => `<li>${wis(t)}</li>`).join('')}</ol></details></section>
     <section class="kaartje let"><h3>Veelgemaakte fout</h3><p>${wis(l.fout)}</p></section>

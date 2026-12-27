@@ -83,6 +83,7 @@ progress { width: 100%; height: 8px; margin: .7rem 0; border: 0; border-radius: 
 progress::-webkit-progress-bar { background: var(--grijs-v); } progress::-webkit-progress-value { background: var(--groen); } progress::-moz-progress-bar { background: var(--groen); }
 h1.vraag { font-size: 1.15rem; font-weight: 600; line-height: 1.5; color: var(--inkt); }
 .fig { display: block; width: 100%; max-width: 26rem; margin: 0 0 1rem; background: var(--vlak); border-radius: 8px; } .fig text { font-size: 12px; fill: var(--inkt); }
+.fig .let-op { font-weight: 700; font-size: 14px; } .stip, .kop-p { fill: var(--inkt); } .kop-r { fill: var(--blauw); } .straal { fill: none; stroke: var(--blauw); stroke-width: 2; stroke-linejoin: round; } .stippel { fill: none; stroke: var(--zacht); stroke-width: 1.5; stroke-dasharray: 5 4; } .dik { fill: none; stroke: var(--inkt); stroke-width: 3; } .lens { fill: var(--mint); stroke: var(--groen); stroke-width: 1.5; } .vlakje { fill: var(--grijs-v); } .vlakje.kern { fill: #000; fill-opacity: .5; }
 .rooster { stroke: var(--rand); } .nul { stroke: var(--inkt); stroke-width: 1.5; } .lijn { fill: none; stroke: var(--blauw); stroke-width: 3; stroke-linejoin: round; }
 .opties { display: grid; gap: .6rem; margin-bottom: 1.2rem; }
 .optie { display: flex; align-items: center; gap: .8rem; min-height: 56px; text-align: left; padding: .6rem .8rem; border: 2px solid var(--rand); border-radius: 12px; background: var(--vlak); color: var(--inkt); }
