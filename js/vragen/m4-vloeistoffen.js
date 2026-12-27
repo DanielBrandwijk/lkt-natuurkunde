@@ -82,8 +82,8 @@ B 9
 #d10 1.4.2 i
 V Je zaagt een massief ijzeren blok precies doormidden. Wat gebeurt er met de dichtheid van een helft?
 = die blijft gelijk
-x die wordt 2 keer zo klein | Alleen de massa is gehalveerd meegenomen. Het volume halveert ook.
-x die wordt 2 keer zo groot | Alleen het volume is gehalveerd meegenomen. De massa halveert ook.
+x die wordt 2 keer zo klein | Hier is alleen de massa gehalveerd. Het volume halveert ook.
+x die wordt 2 keer zo groot | Hier is alleen het volume gehalveerd. De massa halveert ook.
 U Dichtheid is een stofeigenschap. Massa en volume worden allebei twee keer zo klein.
 B 9
 
@@ -136,7 +136,7 @@ V Een onderzeeër drijft en laat water in zijn tanks lopen om te duiken. Waarom 
 = zijn massa wordt groter, zodat zijn gemiddelde dichtheid groter wordt dan die van water
 x zijn volume wordt kleiner, zodat de opwaartse kracht kleiner wordt | De buitenkant houdt hetzelfde volume.
 x de opwaartse kracht verdwijnt onder water | Onder water is de opwaartse kracht juist maximaal.
-U Bij volledig ondergedompeld blijft de opwaartse kracht gelijk. De zwaartekracht wordt groter door het extra water.
+U Is hij volledig ondergedompeld, dan blijft de opwaartse kracht gelijk. De zwaartekracht wordt groter door het extra water.
 B 9
 
 #d17 1.4.3 i

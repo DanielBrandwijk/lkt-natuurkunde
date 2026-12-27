@@ -50,9 +50,20 @@ function mathml(bron) {
   return `<math displaystyle="true">${rij()}</math>`;
 }
 
+// Lange formules mogen op een smal scherm afbreken vóór een = of ·, maar nooit binnen accolades of haakjes.
+function stukken(f) {
+  if (f.length < 30) return [f];
+  const uit = []; let diep = 0, start = 0;
+  for (let i = 0; i < f.length; i++) {
+    if ('{('.includes(f[i])) diep++; else if ('})'.includes(f[i])) diep--;
+    else if (!diep && i > start && (f[i] === '=' || (f.startsWith('\\cdot', i) && !f.startsWith('\\cdot 10^', i)))) { uit.push(f.slice(start, i)); start = i; }
+  }
+  return [...uit, f.slice(start)];
+}
+
 export function wis(tekst) {
   const d = String(tekst).split('$');
   if (d.length % 2 === 0) throw new Error('$ ontbreekt in ' + tekst);
-  return d.map((x, i) => (i % 2 ? mathml(x) : veilig(x).replace(/\^(-?\d+)/g, (_, n) => `<sup>${n.replace('-', '−')}</sup>`)
+  return d.map((x, i) => (i % 2 ? stukken(x).map(mathml).join('<wbr>') : veilig(x).replace(/\^(-?\d+)/g, (_, n) => `<sup>${n.replace('-', '−')}</sup>`)
     .replace(/(\d) (?=(?:m|kg|s|N|J|K|Pa|Hz|V|A|Ω|T|C|W|eV|nm|cm|mm|dB|bar|Bq|dpt|rad|°C|uur)\b|Ω|°C)/g, '$1\u00a0'))).join('');
 }

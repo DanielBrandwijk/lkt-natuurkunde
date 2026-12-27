@@ -245,7 +245,7 @@ B 0
 V Een vliegtuig vliegt horizontaal met 60 m/s op 500 m hoogte en laat een pakket vallen. Verwaarloos de luchtweerstand. Hoe ver vóór het doel, horizontaal gemeten, moet het pakket los?
 = 6,1·10^2 m | 60[m/s]*sqrt(2*500[m]/g)
 x 4,3·10^2 m | 60*sqrt(500/9.81) | In de valtijd ontbreekt de factor 2.
-x 3,1·10^3 m | 60*500/9.81 | Hier is de wortel vergeten bij de valtijd.
+x 3,1·10^3 m | 60*500/9.81 | Bij de valtijd zijn de factor 2 en de wortel vergeten.
 x 3,0·10^4 m | 60*500 | Hier is de snelheid met de hoogte vermenigvuldigd.
 U Valtijd: $t=\sqrt{\frac{2\cdot 500}{9,81}}=10,1$ s. Afstand: $60\cdot 10,1=6,1\cdot 10^{2}$ m.
 B 4

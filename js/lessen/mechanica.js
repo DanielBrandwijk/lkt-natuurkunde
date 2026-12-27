@@ -108,7 +108,7 @@ export default [
       som: [['3,0 m/s^2', '(90[N]-30[N])/(20[kg])'], ['6,0 m/s', '(90[N]-30[N])/(20[kg])*2[s]']] },
     fout: 'Normaalkracht en zwaartekracht op een boek een actie-reactiepaar noemen. Ze werken op hetzelfde boek, dus het is evenwicht. De reactie op de zwaartekracht is de kracht van het boek op de aarde.',
     diep: r`De tweede wet is eigenlijk een uitspraak over impuls: $F_{res}=\frac{\Delta p}{\Delta t}$. Bij constante massa wordt dat $F=ma$. Uit de derde wet volgt daarna het behoud van impuls. De wetten gelden alleen in een stelsel dat zelf niet versnelt. In een optrekkende bus lijk je een kracht te voelen die er niet is.`,
-    vmbo: 'Trek een kaartje snel onder een munt op een glas vandaan: de munt valt recht omlaag. Vraag niet "wat duwt de munt?", maar "wat houdt de munt tegen?". Dat haalt de denkfout naar boven dat beweging altijd een kracht nodig heeft.',
+    vmbo: 'Trek een kaartje snel onder een munt op een glas vandaan: de munt valt recht omlaag. Vraag: waarom gaat de munt niet mee met het kaartje? De wrijving werkt maar heel kort, dus krijgt de munt bijna geen horizontale snelheid.',
     wis: ['W1', 'W2'],
   },
   {
@@ -185,7 +185,7 @@ export default [
       'Bij drijven is de opwaartse kracht gelijk aan de zwaartekracht op het hele voorwerp.'],
     formules: ['Debiet', 'Dichtheid', 'Opwaartse kracht'],
     vb: { v: 'Een houten balk van 0,050 m^3 heeft een dichtheid van 7,0·10^2 kg/m^3 en drijft in water (1,0·10^3 kg/m^3). Met welke kracht moet je duwen om hem net helemaal onder water te houden?',
-      stap: [r`Zwaartekracht: $700\cdot 0,050\cdot 9,81=343$ N.`, r`Opwaartse kracht, helemaal onder: $1000\cdot 9,81\cdot 0,050=491$ N.`, r`Verschil: $491-343=147$ N, dus 1,5·10^2 N omlaag.`],
+      stap: [r`Zwaartekracht: $700\cdot 0,050\cdot 9,81=343,4$ N.`, r`Opwaartse kracht, helemaal onder: $1000\cdot 9,81\cdot 0,050=490,5$ N.`, r`Verschil: $490,5-343,4=147$ N, dus 1,5·10^2 N omlaag.`],
       som: [['1,5·10^2 N', '0.05[m^3]*g*(1000[kg/m^3]-700[kg/m^3])']] },
     fout: 'De dichtheid van het voorwerp invullen in de formule voor de opwaartse kracht. Daar hoort de dichtheid van de vloeistof.',
     diep: r`Waar een vloeistof sneller stroomt, is de druk lager: $p+\frac{1}{2}\rho v^2+\rho gh$ is constant (Bernoulli). Dat is energiebehoud per volume, zonder wrijving. In echte vloeistoffen speelt ook viscositeit mee. Bernoulli, viscositeit en oppervlaktespanning vallen buiten de toetsmatrijs.`,
@@ -195,7 +195,7 @@ export default [
   {
     id: 'L13', titel: 'Druk en de wet van Pascal', ld: ['1.4.5', '1.4.6'], os: '14 Fluid Mechanics',
     kern: ['Druk is kracht per oppervlakte. 1 Pa is 1 N/m^2, 1 bar is 10^5 Pa.',
-      'In een vloeistof hangt de druk alleen af van de diepte, niet van de vorm van het vat.',
+      'Binnen één vloeistof in rust hangt de druk alleen af van de diepte, niet van de vorm van het vat.',
       'Let op het verschil: overdruk is boven op de luchtdruk, absolute druk is het totaal.',
       'Pascal: een drukverandering plant zich overal even groot voort. De druk is gelijk, de kracht niet.',
       'Een hydraulische pers vergroot de kracht, niet de energie.'],

@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { DOMEINEN, SUBS } from '../js/stof.js';
 import { wis } from '../js/formule.js';
 import FORMULES from '../js/formules.js';
-import LESSEN from '../js/lessen/mechanica.js';
+import { LESSEN } from '../js/stand.js';
 
 /* ---------- rekenen met eenheden: [m, kg, s, A, K] ---------- */
 class Q {
@@ -23,6 +23,9 @@ const E = {
   m: [1, 1, 0, 0, 0, 0], cm: [0.01, 1, 0, 0, 0, 0], nm: [1e-9, 1, 0, 0, 0, 0], 'm^3': [1, 3, 0, 0, 0, 0], 'cm^3': [1e-6, 3, 0, 0, 0, 0], kg: [1, 0, 1, 0, 0, 0], s: [1, 0, 0, 1, 0, 0], uur: [3600, 0, 0, 1, 0, 0],
   'm/s': [1, 1, 0, -1, 0, 0], 'm/s^2': [1, 1, 0, -2, 0, 0], 'kg/m^3': [1, -3, 1, 0, 0, 0], N: [1, 1, 1, -2, 0, 0], 'N/m': [1, 0, 1, -2, 0, 0], J: [1, 2, 1, -2, 0, 0], eV: [1.602176565e-19, 2, 1, -2, 0, 0],
   Pa: [1, -1, 1, -2, 0, 0], bar: [1e5, -1, 1, -2, 0, 0], K: [1, 0, 0, 0, 0, 1], '°C': [1, 0, 0, 0, 0, 1], 'J/(kg·K)': [1, 2, 0, -2, 0, -1], Hz: [1, 0, 0, -1, 0, 0], Bq: [1, 0, 0, -1, 0, 0],
+  C: [1, 0, 0, 1, 1, 0], nC: [1e-9, 0, 0, 1, 1, 0], 'μC': [1e-6, 0, 0, 1, 1, 0], F: [1, -2, -1, 4, 2, 0], 'μF': [1e-6, -2, -1, 4, 2, 0], nF: [1e-9, -2, -1, 4, 2, 0], pF: [1e-12, -2, -1, 4, 2, 0],
+  'N/C': [1, 1, 1, -3, -1, 0], 'V/m': [1, 1, 1, -3, -1, 0], kV: [1000, 2, 1, -3, -1, 0], mA: [1e-3, 0, 0, 0, 1, 0], S: [1, -2, -1, 3, 2, 0], 'Ω·m': [1, 3, 1, -3, -2, 0], mm: [1e-3, 1, 0, 0, 0, 0], 'mm^2': [1e-6, 2, 0, 0, 0, 0],
+  MW: [1e6, 2, 1, -3, 0, 0], mW: [1e-3, 2, 1, -3, 0, 0], 'W/m^2': [1, 0, 1, -3, 0, 0], mT: [1e-3, 0, 1, -2, -1, 0], Wb: [1, 2, 1, -2, -1, 0], MHz: [1e6, 0, 0, -1, 0, 0],
   km: [1000, 1, 0, 0, 0, 0], A: [1, 0, 0, 0, 1, 0], 'km/h': [1 / 3.6, 1, 0, -1, 0, 0], min: [60, 0, 0, 1, 0, 0], ms: [1e-3, 0, 0, 1, 0, 0], g: [1e-3, 0, 1, 0, 0, 0], 'g/cm^3': [1000, -3, 1, 0, 0, 0],
   'rad/s': [1, 0, 0, -1, 0, 0], 'N·m': [1, 2, 1, -2, 0, 0], 'N·s': [1, 1, 1, -1, 0, 0], 'kg·m/s': [1, 1, 1, -1, 0, 0], W: [1, 2, 1, -3, 0, 0], kW: [1000, 2, 1, -3, 0, 0], kWh: [3.6e6, 2, 1, -2, 0, 0],
   'm^2': [1, 2, 0, 0, 0, 0], 'cm^2': [1e-4, 2, 0, 0, 0, 0], L: [1e-3, 3, 0, 0, 0, 0], mL: [1e-6, 3, 0, 0, 0, 0], 'L/min': [1e-3 / 60, 3, 0, -1, 0, 0], 'm^3/s': [1, 3, 0, -1, 0, 0], V: [1, 2, 1, -3, -1, 0], 'Ω': [1, 2, 1, -3, -2, 0], C: [1, 0, 0, 1, 1, 0], T: [1, 0, 1, -2, -1, 0], 'J·s': [1, 2, 1, -1, 0, 0], '1/m': [1, -1, 0, 0, 0, 0], dpt: [1, -1, 0, 0, 0, 0],
@@ -83,6 +86,7 @@ const INZICHT = {
   i13: () => Math.sqrt(4) === 2 && Math.abs(Math.sqrt(8) - 2.8) < 0.05,
   i17: () => 2 * 2 / 2 ** 2 === 1,
   i19: () => { const C = 1 / 2; return 1 / C === 2; },
+  j07: () => Math.abs(2.99792458e8 / 2.45e9 - 0.122) < 0.0005,
   i29: () => { const a = (238 - 206) / 4; return a === 8 && 82 - (92 - 2 * a) === 6; },
 };
 
@@ -95,13 +99,14 @@ function reken(tekst, graden) {
   const keer = () => { let a = macht(); while (t[i] === '*' || t[i] === '/') a = t[i++] === '*' ? a.x(macht()) : a.div(macht()); return a; };
   const macht = () => { if (t[i] === '-') { i++; return q(-1).x(macht()); } const a = atoom(); if (t[i] === '^') { i++; return a.tot(macht().getal); } return a; };
   const boog = (w) => q(graden ? w * 180 / Math.PI : w);
+  const VAST = { g, G, c, mp, qe: e, me: q(me, 'kg'), k: new Q(8.99e9, [3, 1, -4, -2, 0]), eps: new Q(8.854187817e-12, [-3, -1, 4, 2, 0]), mu: new Q(4e-7 * Math.PI, [1, 1, -2, -2, 0]), pi: q(Math.PI) };
   const F = { sqrt: (x) => x.tot(0.5), sin: (x) => q(sin(x.getal)), cos: (x) => q(cos(x.getal)), tan: (x) => q(sin(x.getal) / cos(x.getal)), asin: (x) => boog(Math.asin(x.getal)), acos: (x) => boog(Math.acos(x.getal)), atan: (x) => boog(Math.atan(x.getal)) };
   const atoom = () => {
     const x = t[i++];
     if (x === '(') { const a = som(); pak(')'); return a; }
     if (/^\d/.test(x || '')) return t[i]?.[0] === '[' ? q(Number(x), t[i++].slice(1, -1)) : q(Number(x));
     if (F[x]) { pak('('); const a = som(); pak(')'); return F[x](a); }
-    if (x === 'g') return g; if (x === 'G') return G; if (x === 'pi') return q(Math.PI);
+    if (VAST[x]) return VAST[x];
     throw new Error(`onbekend in berekening: ${x}`);
   };
   const a = som(); if (i !== t.length) throw new Error('berekening niet helemaal gelezen: ' + tekst); return a;
@@ -161,7 +166,7 @@ for (const l of LESSEN) {
   for (const f of l.formules) if (!FORMULES.some((x) => x[0] === f)) mis('onbekende formule ' + f);
   for (const [t, som] of l.vb.som) try { const a = lees(t), y = reken(som); y.gelijk(q(1, a.e)); if (!past(a, uit(y, a.e))) mis(`voorbeeld geeft ${t}, berekend ${uit(y, a.e)}`); } catch (err) { mis(err.message); }
 }
-for (const d of [...doelen].filter((x) => x[0] === '1')) if (!inLes.has(d)) fouten.push(`leerdoel ${d} heeft geen les`); else if ((perDoel[d] || 0) < 3) fouten.push(`leerdoel ${d} heeft maar ${perDoel[d] || 0} oefenvragen`);
+for (const d of [...doelen].filter((x) => LESSEN.some((l) => l.ld[0][0] === x[0]))) if (!inLes.has(d)) fouten.push(`leerdoel ${d} heeft geen les`); else if ((perDoel[d] || 0) < 3) fouten.push(`leerdoel ${d} heeft maar ${perDoel[d] || 0} oefenvragen`);
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 for (const m of ['js/', 'js/lessen/', 'js/vragen/']) for (const b of readdirSync(new URL('../' + m, import.meta.url))) if (b.endsWith('.js') && !sw.includes(`'./${m}${b}'`)) fouten.push(`${m}${b} ontbreekt in sw.js, dus niet offline`);
 

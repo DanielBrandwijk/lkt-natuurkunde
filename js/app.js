@@ -9,7 +9,7 @@ import * as stand from './stand.js';
 
 const $ = (s, o = document) => o.querySelector(s);
 const scherm = $('#scherm'), tabs = $('#tabs'), venster = $('#venster');
-const OS = 'https://openstax.org/details/books/university-physics-volume-1';
+const OS = 'https://openstax.org/details/books/university-physics-volume-';
 const FB = 'https://lkt.10voordeleraar.nl/s/formuleboekje_tweedegraads_natuurkunde.pdf';
 const TABS = [['vandaag', 'Vandaag', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'], ['kaart', 'Kaart', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], ['plan', 'Plan', 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4'], ['formules', 'Formules', 'M17 5H7l6 7-6 7h10'], ['meer', 'Meer', 'M5 7h14M5 12h14M5 17h14']];
 const ICOON = { groen: '✓', oranje: '~', rood: '!', grijs: '?' };
@@ -38,7 +38,7 @@ function vandaag(boven) {
   if (!wisk && open?.soort !== 'wiskunde') blok.push(`<section class="kaartje"><h2>Wiskundecheck</h2><p>10 korte vragen over het rekenwerk dat je nodig hebt. Ongeveer 15 minuten, los van de instaptoets.</p><button class="knop tweede" data-doe="wiskunde">Start de wiskundecheck</button></section>`);
   if (klaar) {
     const w = stand.plan().weken[0];
-    blok.push(`<section class="kaartje"><h2>In je plan: week van ${w ? kort(w.m) : 'nu'}</h2>${weekDelen(w)}<p class="klein">Lessen en oefenvragen zijn er nu voor mechanica. De andere domeinen volgen.</p></section>`);
+    blok.push(`<section class="kaartje"><h2>In je plan: week van ${w ? kort(w.m) : 'nu'}</h2>${weekDelen(w)}<p class="klein">Lessen en oefenvragen zijn er nu voor mechanica en voor elektriciteit en magnetisme. De andere domeinen volgen.</p></section>`);
     blok.push(`<section class="kaartje"><h2>Uitslagen</h2><button class="regel" data-doe="uitslag" data-soort="instap">Instaptoets bekijken</button>${wisk ? '<button class="regel" data-doe="uitslag" data-soort="wiskunde">Wiskundecheck bekijken</button>' : ''}</section>`);
   } else if (wisk) blok.push('<section class="kaartje"><h2>Uitslagen</h2><button class="regel" data-doe="uitslag" data-soort="wiskunde">Wiskundecheck bekijken</button></section>');
   toon(`<h1>LKT Natuurkunde</h1>${blok.join('')}`, boven);
@@ -66,14 +66,14 @@ function lessen() { open('Lessen', SUBS.filter((s) => stand.lessenVan(s.id).leng
 function lesVenster(id) {
   const l = stand.LESSEN.find((x) => x.id === id), s = SUBS.find((x) => l.ld[0].startsWith(x.id + '.')), v = stand.voortgang(l.ld);
   open(l.titel, `<section class="kaartje hoofd"><h3>De kern</h3><ul>${l.kern.map((t) => `<li>${wis(t)}</li>`).join('')}</ul></section>
-    <h3>Formules</h3>${l.formules.map((n) => formule(FORMULES.find((f) => f[0] === n))).join('')}
+    ${l.formules.length ? '<h3>Formules</h3>' : ''}${l.formules.map((n) => formule(FORMULES.find((f) => f[0] === n))).join('')}
     <section class="kaartje"><h3>Uitgewerkt voorbeeld</h3><p>${wis(l.vb.v)}</p><details><summary>Toon de uitwerking</summary><ol>${l.vb.stap.map((t) => `<li>${wis(t)}</li>`).join('')}</ol></details></section>
     <section class="kaartje let"><h3>Veelgemaakte fout</h3><p>${wis(l.fout)}</p></section>
     <details class="kaartje"><summary>Waarom is dat zo? (verdieping)</summary><p>${wis(l.diep)}</p></details>
     <details class="kaartje"><summary>Zo leg je het uit op het vmbo</summary><p>${wis(l.vmbo)}</p></details>
     <div class="knoppen"><button class="knop" data-doe="lesOefen" data-id="${l.id}">Oefen dit onderwerp</button></div><p class="klein">${v.klaar} van ${v.n} vragen gemaakt</p>
-    <h3>Wiskunde die je hier nodig hebt</h3>${l.wis.map((w) => `<button class="regel" data-doe="wisk" data-id="${w}">${WISKUNDE[w.slice(1) - 1]}</button>`).join('')}
-    <p class="bron">Bron: toetsgids p. ${s.tg}, leerdoelen ${l.ld.join(', ')}. Verder lezen (gratis, Engels): <a href="${OS}" target="_blank" rel="noopener">OpenStax University Physics 1</a>, hoofdstuk ${veilig(l.os)}.</p>`);
+    ${l.wis.length ? '<h3>Wiskunde die je hier nodig hebt</h3>' : ''}${l.wis.map((w) => `<button class="regel" data-doe="wisk" data-id="${w}">${WISKUNDE[w.slice(1) - 1]}</button>`).join('')}
+    <p class="bron">Bron: toetsgids p. ${s.tg}, leerdoelen ${l.ld.join(', ')}. Verder lezen (gratis, Engels): <a href="${OS}${l.deel || 1}" target="_blank" rel="noopener">OpenStax University Physics ${l.deel || 1}</a>, hoofdstuk ${veilig(l.os)}.</p>`);
 }
 
 /* ---------- plan ---------- */

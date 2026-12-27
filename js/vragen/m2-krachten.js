@@ -420,7 +420,7 @@ B 4
 V Waarom kan een raket versnellen in de lege ruimte?
 = de raket duwt gas naar achteren en het gas duwt de raket naar voren
 x de uitlaatgassen zetten zich af tegen de lucht achter de raket | In de ruimte is geen lucht. Het werkt daar zelfs beter.
-x in de ruimte is geen zwaartekracht, dus is er geen kracht nodig | Voor versnellen is altijd een resulterende kracht nodig.
+x in de ruimte is geen zwaartekracht, dus is er geen kracht nodig | Ook in de ruimte werkt zwaartekracht. Bovendien is voor versnellen altijd een resulterende kracht nodig.
 U Dit is de derde wet van Newton. Het gas is het tweede voorwerp waartegen de raket zich afzet.
 B 4
 
@@ -593,7 +593,7 @@ V Je trekt een kist van 25 kg over een vlakke vloer met een kracht van 100 N, sc
 = 39 N | 0.2*(25[kg]*g-100[N]*sin(30))
 x 49 N | 0.2*25*9.81 | Hier is de normaalkracht gelijk genomen aan de zwaartekracht. Je tilt de kist een beetje op.
 x 59 N | 0.2*(25*9.81+50) | De verticale component is opgeteld. Dat klopt als je schuin naar beneden duwt.
-x 32 N | 0.2*(25*9.81-100*cos(30)) | Hier is de horizontale component van de zwaartekracht afgetrokken.
+x 32 N | 0.2*(25*9.81-100*cos(30)) | Hier is de horizontale component van de trekkracht afgetrokken. Je hebt de verticale nodig.
 U $F_N=25\cdot 9,81-100\sin 30°=195$ N. $F_k=0,20\cdot 195=39$ N.
 B 4
 

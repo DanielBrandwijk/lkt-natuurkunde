@@ -2,7 +2,7 @@
 export function grafiek({ x, y, p, xl, yl }) {
   const B = 320, H = 210, l = 40, o = 34, b = 22, re = 14;
   const X = (v) => l + (v - x[0]) / (x[1] - x[0]) * (B - l - re), Y = (v) => H - o - (v - y[0]) / (y[1] - y[0]) * (H - o - b);
-  const min = (v) => String(v).replace('-', '−').replace('.', ',');
+  const min = (v) => String(Number(v.toFixed(6))).replace('-', '−').replace('.', ',');
   const reeks = ([a, z, s]) => Array.from({ length: Math.round((z - a) / s) + 1 }, (_, i) => a + i * s);
   return `<svg class="fig" viewBox="0 0 ${B} ${H}" role="img" aria-label="Grafiek van ${yl} tegen ${xl}, door de punten ${p.map((q) => `(${q.join('; ')})`).join(', ')}">`
     + reeks(x).map((v) => `<line class="rooster" x1="${X(v)}" x2="${X(v)}" y1="${Y(y[0])}" y2="${Y(y[1])}"/><text x="${X(v)}" y="${H - o + 14}" text-anchor="middle">${min(v)}</text>`).join('')
