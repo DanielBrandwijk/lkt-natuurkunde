@@ -13,12 +13,18 @@ import e1 from './vragen/e1-lading.js';
 import e2 from './vragen/e2-stroom.js';
 import e3 from './vragen/e3-magnetisme.js';
 import e4 from './vragen/e4-golven.js';
+import t1 from './vragen/t1-trillingen.js';
+import t2 from './vragen/t2-geluid.js';
+import k1 from './vragen/k1-atoom.js';
+import k2 from './vragen/k2-kern.js';
 import wm from './vragen/w-mechanica.js';
 import mechanica from './lessen/mechanica.js';
 import elektriciteit from './lessen/elektriciteit.js';
+import golven from './lessen/golven.js';
+import modern from './lessen/modern.js';
 
 export const GENOEG = 5;      // minder antwoorden dan dit: nog geen kleur
-export const VRAGEN = new Map([...instap, ...wiskunde, ...wm, ...m1, ...m2, ...m3, ...m4, ...e1, ...e2, ...e3, ...e4].map((v) => [v.id, v]));
+export const VRAGEN = new Map([...instap, ...wiskunde, ...wm, ...m1, ...m2, ...m3, ...m4, ...e1, ...e2, ...e3, ...e4, ...t1, ...t2, ...k1, ...k2].map((v) => [v.id, v]));
 export const subVan = (v) => (v.ld[0] === 'W' ? v.ld : v.ld.split('.').slice(0, 2).join('.'));
 
 // Een vraag is te zien als hij niet als twijfel is gemarkeerd of gemeld, of als hij daarna is goedgekeurd.
@@ -61,7 +67,7 @@ export const instapVragen = () => instap.filter(zichtbaar);
 export const wiskundeVragen = () => wiskunde.filter(zichtbaar);
 
 /* ---------- lessen en oefensessies ---------- */
-export const LESSEN = [...mechanica, ...elektriciteit];
+export const LESSEN = [...mechanica, ...golven, ...elektriciteit, ...modern];
 export const lessenVan = (sub) => LESSEN.filter((l) => l.ld[0].startsWith(sub + '.'));
 // Vragen voor een proeftoets en de instaptoets komen nooit als nieuwe vraag in een oefening.
 const VAST = new Set(instap.map((v) => v.id));

@@ -120,7 +120,7 @@ export default [
   b: 'FB p. 15, wet van Faraday (minteken); TG p. 15' },
 { id: 'i23', ld: '4.7.5', s: 'r', v: 'Ongepolariseerd licht gaat door twee ideale polarisatoren. De hoek tussen de doorlaatrichtingen is 60,0°. Welk deel van de oorspronkelijke intensiteit komt erdoor?',
   o: ['12,5%', '25,0%', '50,0%', '37,5%'],
-  f: ['Hier is de eerste polarisator vergeten. Die houdt van ongepolariseerd licht al de helft tegen.', 'Hier is alleen de eerste polarisator meegenomen, of cos 60° niet gekwadrateerd.', 'Hier is de sinus gebruikt in plaats van de cosinus.'],
+  f: ['Hier is de eerste polarisator vergeten. Die houdt van ongepolariseerd licht al de helft tegen.', 'Hier is alleen de eerste polarisator meegenomen. De tweede laat daarvan nog een kwart door.', 'Hier is de sinus gebruikt in plaats van de cosinus.'],
   u: r`Na de eerste polarisator is de helft over. Daarna geldt Malus: $\cos^2 60,0°=0,250$. Samen: $0,500\cdot 0,250=0,125$.`,
   b: 'FB p. 17, wet van Malus. De halvering bij ongepolariseerd licht staat er niet bij; TG p. 15' },
 

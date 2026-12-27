@@ -38,7 +38,7 @@ function vandaag(boven) {
   if (!wisk && open?.soort !== 'wiskunde') blok.push(`<section class="kaartje"><h2>Wiskundecheck</h2><p>10 korte vragen over het rekenwerk dat je nodig hebt. Ongeveer 15 minuten, los van de instaptoets.</p><button class="knop tweede" data-doe="wiskunde">Start de wiskundecheck</button></section>`);
   if (klaar) {
     const w = stand.plan().weken[0];
-    blok.push(`<section class="kaartje"><h2>In je plan: week van ${w ? kort(w.m) : 'nu'}</h2>${weekDelen(w)}<p class="klein">Lessen en oefenvragen zijn er nu voor mechanica en voor elektriciteit en magnetisme. De andere domeinen volgen.</p></section>`);
+    blok.push(`<section class="kaartje"><h2>In je plan: week van ${w ? kort(w.m) : 'nu'}</h2>${weekDelen(w)}<p class="klein">Lessen en oefenvragen zijn er nu voor vier van de zes domeinen. Warmteleer en optica volgen.</p></section>`);
     blok.push(`<section class="kaartje"><h2>Uitslagen</h2><button class="regel" data-doe="uitslag" data-soort="instap">Instaptoets bekijken</button>${wisk ? '<button class="regel" data-doe="uitslag" data-soort="wiskunde">Wiskundecheck bekijken</button>' : ''}</section>`);
   } else if (wisk) blok.push('<section class="kaartje"><h2>Uitslagen</h2><button class="regel" data-doe="uitslag" data-soort="wiskunde">Wiskundecheck bekijken</button></section>');
   toon(`<h1>LKT Natuurkunde</h1>${blok.join('')}`, boven);

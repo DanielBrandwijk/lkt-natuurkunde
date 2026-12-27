@@ -26,6 +26,8 @@ const E = {
   C: [1, 0, 0, 1, 1, 0], nC: [1e-9, 0, 0, 1, 1, 0], 'μC': [1e-6, 0, 0, 1, 1, 0], F: [1, -2, -1, 4, 2, 0], 'μF': [1e-6, -2, -1, 4, 2, 0], nF: [1e-9, -2, -1, 4, 2, 0], pF: [1e-12, -2, -1, 4, 2, 0],
   'N/C': [1, 1, 1, -3, -1, 0], 'V/m': [1, 1, 1, -3, -1, 0], kV: [1000, 2, 1, -3, -1, 0], mA: [1e-3, 0, 0, 0, 1, 0], S: [1, -2, -1, 3, 2, 0], 'Ω·m': [1, 3, 1, -3, -2, 0], mm: [1e-3, 1, 0, 0, 0, 0], 'mm^2': [1e-6, 2, 0, 0, 0, 0],
   MW: [1e6, 2, 1, -3, 0, 0], mW: [1e-3, 2, 1, -3, 0, 0], 'W/m^2': [1, 0, 1, -3, 0, 0], mT: [1e-3, 0, 1, -2, -1, 0], Wb: [1, 2, 1, -2, -1, 0], MHz: [1e6, 0, 0, -1, 0, 0],
+  kHz: [1000, 0, 0, -1, 0, 0], '1/s': [1, 0, 0, -1, 0, 0], 'per seconde': [1, 0, 0, -1, 0, 0], dagen: [86400, 0, 0, 1, 0, 0], '1/uur': [1 / 3600, 0, 0, -1, 0, 0], dag: [86400, 0, 0, 1, 0, 0], jaar: [365.25 * 86400, 0, 0, 1, 0, 0], kBq: [1000, 0, 0, -1, 0, 0],
+  u: [1.660538921e-27, 0, 1, 0, 0, 0], MeV: [1.602176565e-13, 2, 1, -2, 0, 0], keV: [1.602176565e-16, 2, 1, -2, 0, 0], mGy: [1e-3, 2, 0, -2, 0, 0], mSv: [1e-3, 2, 0, -2, 0, 0], 'μm': [1e-6, 1, 0, 0, 0, 0], pm: [1e-12, 1, 0, 0, 0, 0],
   km: [1000, 1, 0, 0, 0, 0], A: [1, 0, 0, 0, 1, 0], 'km/h': [1 / 3.6, 1, 0, -1, 0, 0], min: [60, 0, 0, 1, 0, 0], ms: [1e-3, 0, 0, 1, 0, 0], g: [1e-3, 0, 1, 0, 0, 0], 'g/cm^3': [1000, -3, 1, 0, 0, 0],
   'rad/s': [1, 0, 0, -1, 0, 0], 'N·m': [1, 2, 1, -2, 0, 0], 'N·s': [1, 1, 1, -1, 0, 0], 'kg·m/s': [1, 1, 1, -1, 0, 0], W: [1, 2, 1, -3, 0, 0], kW: [1000, 2, 1, -3, 0, 0], kWh: [3.6e6, 2, 1, -2, 0, 0],
   'm^2': [1, 2, 0, 0, 0, 0], 'cm^2': [1e-4, 2, 0, 0, 0, 0], L: [1e-3, 3, 0, 0, 0, 0], mL: [1e-6, 3, 0, 0, 0, 0], 'L/min': [1e-3 / 60, 3, 0, -1, 0, 0], 'm^3/s': [1, 3, 0, -1, 0, 0], V: [1, 2, 1, -3, -1, 0], 'Ω': [1, 2, 1, -3, -2, 0], C: [1, 0, 0, 1, 1, 0], T: [1, 0, 1, -2, -1, 0], 'J·s': [1, 2, 1, -1, 0, 0], '1/m': [1, -1, 0, 0, 0, 0], dpt: [1, -1, 0, 0, 0, 0],
@@ -99,8 +101,8 @@ function reken(tekst, graden) {
   const keer = () => { let a = macht(); while (t[i] === '*' || t[i] === '/') a = t[i++] === '*' ? a.x(macht()) : a.div(macht()); return a; };
   const macht = () => { if (t[i] === '-') { i++; return q(-1).x(macht()); } const a = atoom(); if (t[i] === '^') { i++; return a.tot(macht().getal); } return a; };
   const boog = (w) => q(graden ? w * 180 / Math.PI : w);
-  const VAST = { g, G, c, mp, qe: e, me: q(me, 'kg'), k: new Q(8.99e9, [3, 1, -4, -2, 0]), eps: new Q(8.854187817e-12, [-3, -1, 4, 2, 0]), mu: new Q(4e-7 * Math.PI, [1, 1, -2, -2, 0]), pi: q(Math.PI) };
-  const F = { sqrt: (x) => x.tot(0.5), sin: (x) => q(sin(x.getal)), cos: (x) => q(cos(x.getal)), tan: (x) => q(sin(x.getal) / cos(x.getal)), asin: (x) => boog(Math.asin(x.getal)), acos: (x) => boog(Math.acos(x.getal)), atan: (x) => boog(Math.atan(x.getal)) };
+  const VAST = { h, RH, kw: new Q(2.8977721e-3, [1, 0, 0, 0, 1]), g, G, c, mp, qe: e, me: q(me, 'kg'), k: new Q(8.99e9, [3, 1, -4, -2, 0]), eps: new Q(8.854187817e-12, [-3, -1, 4, 2, 0]), mu: new Q(4e-7 * Math.PI, [1, 1, -2, -2, 0]), pi: q(Math.PI) };
+  const F = { log: (x) => q(Math.log10(x.getal)), ln: (x) => q(Math.log(x.getal)), sqrt: (x) => x.tot(0.5), sin: (x) => q(sin(x.getal)), cos: (x) => q(cos(x.getal)), tan: (x) => q(sin(x.getal) / cos(x.getal)), asin: (x) => boog(Math.asin(x.getal)), acos: (x) => boog(Math.acos(x.getal)), atan: (x) => boog(Math.atan(x.getal)) };
   const atoom = () => {
     const x = t[i++];
     if (x === '(') { const a = som(); pak(')'); return a; }
